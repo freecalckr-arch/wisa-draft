@@ -22,6 +22,7 @@
 <style>
   /* =====================================================================
      [개발 전달] CDN (호스팅 부가서비스 · 로컬 작업 · 고객 공유 전)
+     · 2026-11-30 patch-820: 요금 계산 추가 전송량 기본값 300 → 0 (처음 합계 = C99 기본 요금 99,000원)
      · 2026-11-30 patch-819: 히어로 요금 카드 2장 모두 블루 (C99 도 옵션 없는 같은 급 요금제 · 흰 카드 → 블루 카드 · 버튼 블루 · 아이콘 블루)
      · 2026-11-30 patch-818: 히어로 C99 가격 99,000원~ → 99,000원 (옵션 없음 · 고객 피드백)
      · 2026-11-30 patch-817: 고객 피드백 — C99 도 옵션 없음(기본 스펙 + 초과분 후불) → 요금 계산 도메인 추가 줄 · 견적서 사양 옵션 줄 삭제 · C99 안내 문구 "넘은 전송량만 차단 없이 후불" · 스크립트는 옵션 줄이 없어도 동작
@@ -495,17 +496,17 @@
           <div class="hq-opts">
             <div class="hq-row"><span><b>기본 전송량</b><small class="hq-inc-note">일 250GB · 넘어도 차단 없음</small></span><span class="hq-inc hq-inc-tr">월 7,500GB</span></div>
             <div class="hq-row"><span><b>디스크 용량</b><small>월 요금에 포함</small></span><span class="hq-inc hq-inc-disk">100GB</span></div>   <!-- [개발 전달] patch-810 요금제별 기본 전송량 · 디스크 = 탭 버튼 data-tr · data-day · data-disk -->   <!-- [개발 전달] patch-710 기본 제공량은 입력 없이 오른쪽에 표시 · 아래 줄에 기본을 넘는 추가 전송량만 입력 -->
-            <div class="hq-row hq-tr-row"><span><b>추가 전송량</b><small>기본 전송량 초과분 · 1GB당 50원 (후불)</small></span><span class="hq-step hq-tr" data-max="20000"><label class="hq-num"><input class="w-input hq-tr-v" type="number" inputmode="numeric" min="0" max="20000" step="1" value="300" data-free="0" data-rate="50" aria-label="추가 전송량 (GB)"><i>GB</i></label></span></div>
+            <div class="hq-row hq-tr-row"><span><b>추가 전송량</b><small>기본 전송량 초과분 · 1GB당 50원 (후불)</small></span><span class="hq-step hq-tr" data-max="20000"><label class="hq-num"><input class="w-input hq-tr-v" type="number" inputmode="numeric" min="0" max="20000" step="1" value="0" data-free="0" data-rate="50" aria-label="추가 전송량 (GB)"><i>GB</i></label></span></div>
           </div>
         </div>
       </div>
       <div class="hq-out" aria-live="polite">
         <small>월 예상 요금</small>
-        <div class="hq-total"><strong>42,500</strong><span>원</span></div>
+        <div class="hq-total"><strong>99,000</strong><span>원</span></div>
         <p class="hq-mode">월 결제 · 초과분 익월 후불</p>
         <dl class="hq-break">
           <div><dt>기본 요금</dt><dd class="hq-base">99,000원</dd></div>
-          <div class="hq-over-row"><dt>추가 전송량<small>300GB · 1GB당 50원 · 익월 후불</small></dt><dd class="hq-over">+15,000원</dd></div>
+          <div class="hq-over-row"><dt>추가 전송량<small>0GB · 1GB당 50원 · 익월 후불</small></dt><dd class="hq-over">0원</dd></div>
         </dl>
         <div class="hq-cond hq-cond-end">
           <span class="hq-lb">결제 · 약정 조건</span>
