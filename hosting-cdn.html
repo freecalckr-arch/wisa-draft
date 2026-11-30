@@ -22,6 +22,7 @@
 <style>
   /* =====================================================================
      [개발 전달] CDN (호스팅 부가서비스 · 로컬 작업 · 고객 공유 전)
+     · 2026-11-30 patch-821: 고객 요금표 추가옵션 반영 (C99 요금제만 · 월 이용료) — 일일 전송량 1GB당 2,200원 · 디스크 용량 1GB당 2,200원 → 요금 계산 기본 전송량 아래 "일일 전송량 추가", 디스크 용량(기본) 아래 "디스크 용량 추가" 입력 · 견적서 "추가 옵션" 줄(항목별 금액) · 예전 초과 전송량 1GB당 50원 입력 · 견적 줄 삭제(단가 없음 · 초과분 후불은 문구로만) · C33 탭은 옵션 입력 끔
      · 2026-11-30 patch-820: 요금 계산 추가 전송량 기본값 300 → 0 (처음 합계 = C99 기본 요금 99,000원)
      · 2026-11-30 patch-819: 히어로 요금 카드 2장 모두 블루 (C99 도 옵션 없는 같은 급 요금제 · 흰 카드 → 블루 카드 · 버튼 블루 · 아이콘 블루)
      · 2026-11-30 patch-818: 히어로 C99 가격 99,000원~ → 99,000원 (옵션 없음 · 고객 피드백)
@@ -481,7 +482,7 @@
 <!-- patch-616 그래프 영역(#geo-market) 삭제 — 기획문서 웹호스팅 탭에 그래프 없음 (호스팅은 기획서에 그래프가 있는 페이지만 넣음) -->
 
 <!-- @region host-calc : 요금 계산 + 결제 · 약정 조건 한 덩어리 (patch-392 · 왼쪽 입력 · 오른쪽 견적서 · 스크립트 host-quote · 단가 · 조건은 기획문서 그대로) -->
-<section class="sec" id="host-calc">   <!-- [개발 전달] patch-678 기획문서 CDN "요금 계산해 보기" · 단가 = 기획문서 '안' (patch-810 C33 요금제 월 33,000원 · 일 70GB · 디스크 30GB / C99 요금제 월 99,000원 · 일 250GB · 디스크 100GB · 초과 1GB당 50원 · 옵션 없음(patch-817) · 월 결제만 · patch-809) · 스크립트 host-quote 그대로 -->
+<section class="sec" id="host-calc">   <!-- [개발 전달] patch-678 기획문서 CDN "요금 계산해 보기" · 단가 = 기획문서 '안' (patch-810 C33 요금제 월 33,000원 · 일 70GB · 디스크 30GB / C99 요금제 월 99,000원 · 일 250GB · 디스크 100GB · 추가옵션 C99 만 일일 전송량 · 디스크 1GB당 월 2,200원(patch-821) · 월 결제만 · patch-809) · 스크립트 host-quote 그대로 -->
   <div class="container">
     <div class="sub-title rv"><h2>요금 계산해 보기</h2><p>세일 기간처럼 이미지 전송이 몰린 달에도 C99 요금제는 멈추지 않습니다. 요금제와 예상 사용량을 넣어 보세요.</p></div>
     <div class="hq rv" style="--d:100ms" data-base="99000">
@@ -489,14 +490,15 @@
         <div>
           <span class="hq-lb" id="hq-plan-lb">요금제</span>   <!-- [개발 전달] patch-806 상품 탭 · data-base = 월 요금 · data-over="0" = 정액제(초과 시 차단 · 도메인 추가 · 추가 전송량 입력 끔 · patch-809) · 결제 방식은 월 결제만 -->
           <div class="hq-plan w-tab full" role="group" aria-labelledby="hq-plan-lb"><button type="button" data-base="33000" data-over="0" data-tr="월 2,100GB" data-day="일 70GB" data-disk="30GB" aria-pressed="false">C33 요금제</button><button type="button" data-base="99000" data-over="1" data-tr="월 7,500GB" data-day="일 250GB" data-disk="100GB" aria-pressed="true">C99 요금제</button></div>
-          <p class="hq-seg-note hq-plan-note">기본 전송량을 넘어도 차단 없이 넘은 전송량만 후불로 정산합니다</p>
+          <p class="hq-seg-note hq-plan-note">일일 전송량 · 디스크 용량을 추가할 수 있고, 기본 전송량을 넘어도 차단 없이 후불로 정산합니다</p>
         </div>
         <div>
           <span class="hq-lb">예상 사용량</span>
           <div class="hq-opts">
             <div class="hq-row"><span><b>기본 전송량</b><small class="hq-inc-note">일 250GB · 넘어도 차단 없음</small></span><span class="hq-inc hq-inc-tr">월 7,500GB</span></div>
-            <div class="hq-row"><span><b>디스크 용량</b><small>월 요금에 포함</small></span><span class="hq-inc hq-inc-disk">100GB</span></div>   <!-- [개발 전달] patch-810 요금제별 기본 전송량 · 디스크 = 탭 버튼 data-tr · data-day · data-disk -->   <!-- [개발 전달] patch-710 기본 제공량은 입력 없이 오른쪽에 표시 · 아래 줄에 기본을 넘는 추가 전송량만 입력 -->
-            <div class="hq-row hq-tr-row"><span><b>추가 전송량</b><small>기본 전송량 초과분 · 1GB당 50원 (후불)</small></span><span class="hq-step hq-tr" data-max="20000"><label class="hq-num"><input class="w-input hq-tr-v" type="number" inputmode="numeric" min="0" max="20000" step="1" value="0" data-free="0" data-rate="50" aria-label="추가 전송량 (GB)"><i>GB</i></label></span></div>
+            <div class="hq-row hq-opt-row"><span><b>일일 전송량 추가</b><small>1GB당 월 2,200원 · C99 요금제만</small></span><span class="hq-step" data-step="1" data-per="1" data-rate="2200" data-max="1000"><label class="hq-num"><input class="w-input" type="number" inputmode="numeric" min="0" max="1000" step="1" value="0" aria-label="일일 전송량 추가 (GB)"><i>GB</i></label></span></div>   <!-- [개발 전달] patch-821 추가옵션 = C99 요금제만 · 1GB당 월 2,200원 (일일 전송량 · 디스크 용량 같은 단가) -->
+            <div class="hq-row"><span><b>디스크 용량</b><small>월 요금에 포함</small></span><span class="hq-inc hq-inc-disk">100GB</span></div>
+            <div class="hq-row hq-opt-row"><span><b>디스크 용량 추가</b><small>1GB당 월 2,200원 · C99 요금제만</small></span><span class="hq-step" data-step="1" data-per="1" data-rate="2200" data-max="1000"><label class="hq-num"><input class="w-input" type="number" inputmode="numeric" min="0" max="1000" step="1" value="0" aria-label="디스크 용량 추가 (GB)"><i>GB</i></label></span></div>   <!-- [개발 전달] patch-810 요금제별 기본 전송량 · 디스크 = 탭 버튼 data-tr · data-day · data-disk -->   <!-- [개발 전달] patch-710 기본 제공량은 입력 없이 오른쪽에 표시 · 아래 줄에 기본을 넘는 추가 전송량만 입력 -->
           </div>
         </div>
       </div>
@@ -506,7 +508,7 @@
         <p class="hq-mode">월 결제 · 초과분 익월 후불</p>
         <dl class="hq-break">
           <div><dt>기본 요금</dt><dd class="hq-base">99,000원</dd></div>
-          <div class="hq-over-row"><dt>추가 전송량<small>0GB · 1GB당 50원 · 익월 후불</small></dt><dd class="hq-over">0원</dd></div>
+          <div><dt>추가 옵션<small>다음 달 월정액에 반영</small></dt><dd class="hq-opt">0원</dd><dd class="hq-opt-list" hidden></dd></div>
         </dl>
         <div class="hq-cond hq-cond-end">
           <span class="hq-lb">결제 · 약정 조건</span>
@@ -668,11 +670,11 @@
   })();
   /* @endregion host-incl-tab */
   /* @region host-quote (patch-392): 요금 계산 — 스테퍼 · 스위치 · 슬라이더 값으로 견적서 갱신
-     월 예상 = 기본 + 사양 옵션 + 전송량 초과 (patch-809 CDN 은 월 결제만 · CDN 탭 = 정액제로 옵션 · 초과 0) */
+     월 예상 = 기본 + 추가 옵션 (patch-821 초과분 후불은 단가 없어 계산 안 함 · patch-809 CDN 은 월 결제만 · CDN 탭 = 정액제로 옵션 · 초과 0) */
   (() => {
     document.querySelectorAll('.hq').forEach(box => {
       let base = +box.dataset.base, block = false; const fmt = n => Math.round(n).toLocaleString('ko-KR');
-      const tot = box.querySelector('.hq-total'), trIn = box.querySelector('.hq-tr-v'), free = +trIn.dataset.free;   // patch-618 슬라이더 없음 · 제공량 · 단가는 전송량 입력칸 data-free · data-rate
+      const tot = box.querySelector('.hq-total');   // patch-821 초과 전송량 입력 없음 (옵션만 계산)   // patch-618 슬라이더 없음 · 제공량 · 단가는 전송량 입력칸 data-free · data-rate
       const clamp = (v, mx) => Math.max(0, Math.min(mx, Math.round(+v || 0)));
       const sync = st => { const inp = st.querySelector('input'), mx = +st.dataset.max, v = clamp(inp.value, mx); const mi = st.querySelector('.hq-minus'), pl = st.querySelector('.hq-plus'); if (mi) mi.disabled = v <= 0; if (pl) pl.disabled = v >= mx; return v; };
       const run = () => {
@@ -682,19 +684,16 @@
         box.querySelectorAll('.hq-step:not(.hq-tr)').forEach(st => { if (block) return; const v = sync(st), won = Math.ceil(v / +st.dataset.per) * +st.dataset.rate; opt += won; if (v > 0) items.push([nm(st) + ' +' + (st.dataset.gb ? fmt(v * +st.dataset.gb) + 'GB' : fmt(v) + st.querySelector('.hq-num i').textContent), won]); });   // patch-618 디스크는 개수 × 10GB 로 표시   // SSD 는 100GB 단위 올림
         box.querySelectorAll('.hq-sw').forEach(sw => { if (sw.getAttribute('aria-checked') === 'true') { opt += +sw.dataset.rate; items.push([nm(sw), +sw.dataset.rate]); } });
         const ol = box.querySelector('.hq-opt-list'); if (ol) ol.hidden = !items.length; if (ol) ol.innerHTML = items.map(([t, w]) => '<span><b>' + t + '</b><em>+' + fmt(w) + '원</em></span>').join('');
-        const tr = clamp(trIn.value, +trIn.max), over = block ? 0 : Math.max(0, tr - free) * +trIn.dataset.rate;   // patch-806 CDN 은 초과 시 차단 → 추가 전송량 0
-        const txt = fmt(base + opt + over);   // patch-809 월 결제만 (12개월 할인 없음)
+        const txt = fmt(base + opt);   // patch-809 월 결제만 (12개월 할인 없음)
         box.querySelector('.hq-mode').textContent = block ? '월 결제 · 정액제' : '월 결제 · 초과분 익월 후불';
         const oe = box.querySelector('.hq-opt'); if (oe) { oe.parentNode.querySelector('dt small').textContent = block ? '정액제 · 추가 없음' : '다음 달 월정액에 반영'; oe.textContent = (opt ? '+' : '') + fmt(opt) + '원'; }   // patch-817 옵션 줄 없으면 건너뜀
-        box.querySelector('.hq-over').textContent = (over ? '+' : '') + fmt(over) + '원';
-        box.querySelector('.hq-over').parentNode.querySelector('dt small').textContent = block ? '초과 시 차단 · 후불 없음' : fmt(tr) + 'GB · 1GB당 ' + fmt(+trIn.dataset.rate) + '원 · 익월 후불';
         const bs = box.querySelector('.hq-base'); if (bs) bs.textContent = fmt(base) + '원';   // patch-806 상품별 기본 요금   // patch-710 입력한 추가 전송량 표시
         const st = tot.querySelector('strong'); if (st.textContent !== txt) { st.textContent = txt; tot.classList.remove('bump'); void tot.offsetWidth; tot.classList.add('bump'); }
       };
       box.addEventListener('click', e => {
         const p = e.target.closest('.hq-plan button');   // patch-806 상품 탭
-        if (p) { base = +p.dataset.base; block = p.dataset.over === '0'; trIn.disabled = block; box.querySelectorAll('.hq-opt-row input').forEach(i => { i.disabled = block; }); box.classList.toggle('hq-block', block); p.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === p ? 'true' : 'false'));
-          box.querySelector('.hq-plan-note').textContent = block ? '정액제 · 기본 전송량을 넘으면 전송이 차단됩니다' : '기본 전송량을 넘어도 차단 없이 넘은 전송량만 후불로 정산합니다';
+        if (p) { base = +p.dataset.base; block = p.dataset.over === '0'; box.querySelectorAll('.hq-opt-row input').forEach(i => { i.disabled = block; }); box.classList.toggle('hq-block', block); p.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === p ? 'true' : 'false'));
+          box.querySelector('.hq-plan-note').textContent = block ? '정액제 · 옵션 추가 없이 기본 전송량을 넘으면 전송이 차단됩니다' : '일일 전송량 · 디스크 용량을 추가할 수 있고, 기본 전송량을 넘어도 차단 없이 후불로 정산합니다';
           box.querySelector('.hq-inc-note').textContent = p.dataset.day + (block ? ' · 넘으면 차단' : ' · 넘어도 차단 없음'); box.querySelector('.hq-inc-tr').textContent = p.dataset.tr; box.querySelector('.hq-inc-disk').textContent = p.dataset.disk; run(); return; }   // patch-810 요금제별 스펙
         const sw = e.target.closest('.hq-sw');
         if (sw) { sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); run(); return; }
@@ -708,8 +707,6 @@
         inp.addEventListener('input', run);
         inp.addEventListener('change', () => { const per = +inp.closest('.hq-step').dataset.per || 1; inp.value = Math.min(+inp.max, Math.ceil(clamp(inp.value, +inp.max) / per) * per); run(); });   // patch-604 SSD 는 100GB 단위로 올림
       });
-      trIn.addEventListener('input', run);
-      trIn.addEventListener('change', () => { trIn.value = clamp(trIn.value, +trIn.max); run(); });
       box.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.hq input[type=number]')) e.target.blur(); });
       run();
     });
