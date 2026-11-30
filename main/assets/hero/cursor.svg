@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="37" height="37" viewBox="0 0 37 37" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="icons8-&#236;&#187;&#164;&#236;&#132;&#156; 1" clip-path="url(#clip0_0_80)">
+<g id="icons8-1-icon-shape">
+<use xlink:href="#stroke0_0_80" fill="black"/>
+<mask id="stroke1_0_80" maskUnits="userSpaceOnUse" x="6.79167" y="-0.369439" width="25" height="38" fill="black">
+<rect fill="white" x="6.79167" y="-0.369439" width="25" height="38"/>
+<use xlink:href="#stroke0_0_80"/>
+</mask>
+<path d="M12.7958 4.95338L27.3923 18.5755C28.1246 19.2585 27.7007 20.4872 26.7032 20.5735L20.35 21.1208L24.6775 30.6946C25.0968 31.6227 24.6867 32.7157 23.7586 33.1381C22.8182 33.5652 21.7082 33.1381 21.2981 32.19L17.1125 22.5083L12.745 26.6631C12.008 27.363 10.7917 26.842 10.7917 25.8245V5.82442C10.7917 4.78225 12.0343 4.24267 12.7958 4.95338Z" stroke-width="8" stroke="white" mask="url(#stroke1_0_80)"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_80">
+<rect width="37" height="37" fill="white"/>
+</clipPath>
+<path id="stroke0_0_80" d="M12.7958 4.95338L27.3923 18.5755C28.1246 19.2585 27.7007 20.4872 26.7032 20.5735L20.35 21.1208L24.6775 30.6946C25.0968 31.6227 24.6867 32.7157 23.7586 33.1381C22.8182 33.5652 21.7082 33.1381 21.2981 32.19L17.1125 22.5083L12.745 26.6631C12.008 27.363 10.7917 26.842 10.7917 25.8245V5.82442C10.7917 4.78225 12.0343 4.24267 12.7958 4.95338Z"/>
+</defs>
+</svg>
