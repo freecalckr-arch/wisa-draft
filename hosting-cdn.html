@@ -22,6 +22,7 @@
 <style>
   /* =====================================================================
      [개발 전달] CDN (호스팅 부가서비스 · 로컬 작업 · 고객 공유 전)
+     · 2026-11-30 patch-819: 히어로 요금 카드 2장 모두 블루 (C99 도 옵션 없는 같은 급 요금제 · 흰 카드 → 블루 카드 · 버튼 블루 · 아이콘 블루)
      · 2026-11-30 patch-818: 히어로 C99 가격 99,000원~ → 99,000원 (옵션 없음 · 고객 피드백)
      · 2026-11-30 patch-817: 고객 피드백 — C99 도 옵션 없음(기본 스펙 + 초과분 후불) → 요금 계산 도메인 추가 줄 · 견적서 사양 옵션 줄 삭제 · C99 안내 문구 "넘은 전송량만 차단 없이 후불" · 스크립트는 옵션 줄이 없어도 동작
      · 2026-11-30 patch-816: 고객 피드백 "C99 는 맞춤 구성이 아니라 기본 스펙 + 초과분 후불" → 히어로 C99 마지막 줄 맞춤 구성 가능 → HTTPS 전송 · 캐시 삭제 지원 (C33 과 같은 줄)
@@ -400,16 +401,16 @@
           <ul class="hb-ck"><li><span>전송량 <b>일 70GB</b> (월 2,100GB)</span></li><li><span>디스크 용량 <b>30GB</b></span></li><li>기본 전송량을 넘으면 전송 차단</li><li>HTTPS 전송 · 캐시 삭제 지원</li></ul>
       </div>
     </div>
-    <div class="hb-c hb-w hb-op">   <!-- [개발 전달] patch-678 오른쪽 흰 카드 = 맞춤 CDN (이 상품을 쇼핑몰에 맞게 설계하는 견적 상품 · 기획문서 "맞춤 견적" 행 · 버튼 = 상담 페이지) [확인 필요 · 맞춤 범위 · 견적 절차] -->
+    <div class="hb-c">   <!-- [개발 전달] patch-819 두 요금제 같은 급 → 오른쪽 카드도 블루 (hb-w · hb-op 삭제 · 버튼 btn-blue · 아이콘 pri) · (이전) patch-678 오른쪽 흰 카드 = 맞춤 CDN (이 상품을 쇼핑몰에 맞게 설계하는 견적 상품 · 기획문서 "맞춤 견적" 행 · 버튼 = 상담 페이지) [확인 필요 · 맞춤 범위 · 견적 절차] -->
       <div class="hb-top">
         <h2 class="hb-h">트래픽이 몰려도<br>멈추지 않는 CDN.</h2>
-        <span class="hb-app" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+        <span class="hb-app pri" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
       </div>
       <div class="hb-pl">
         <p class="hb-nm">C99 요금제<span class="hb-bd">초과분 후불</span></p>
         <p class="hb-pr"><b>99,000원</b><span>/ 월</span></p>   <!-- [개발 전달] patch-808 가격 뒤 ~ (사용량에 따라 올라감) · patch-806 맞춤 견적 → 월 99,000원 · 초과분 후불 · 차단 없음 · patch-810 C99 요금제 · 일 250GB(월 7,500GB) · 디스크 100GB [확인 필요 · 초과 단가] -->
         <p class="hb-ds">기본 전송량을 넘어도 차단 없이<br>초과분만 다음 달 후불로 정산합니다.</p>
-        <a class="btn hb-btn" href="https://www.wisa.co.kr/counsel">신청하기</a>
+        <a class="btn btn-blue hb-btn" href="https://www.wisa.co.kr/counsel">신청하기</a>
         <p class="hb-lt">기본 포함:</p>
         <ul class="hb-ck"><li><span>전송량 <b>일 250GB</b> (월 7,500GB)</span></li><li><span>디스크 용량 <b>100GB</b></span></li><li>초과해도 차단 없이 후불 정산</li><li>HTTPS 전송 · 캐시 삭제 지원</li></ul>
       </div>
