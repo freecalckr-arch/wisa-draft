@@ -22,6 +22,7 @@
 <style>
   /* =====================================================================
      [개발 전달] CDN (호스팅 부가서비스 · 로컬 작업 · 고객 공유 전)
+     · 2026-11-30 patch-823: 요금 계산 묶음 제목 "추가 옵션 · C99 요금제만" → "추가 옵션"
      · 2026-11-30 patch-822: 요금 계산 묶음 나눔 — "기본 제공"(기본 전송량 · 디스크 용량 값만) / "추가 옵션 · C99 요금제만"(일일 전송량 · 디스크 용량 입력 모음) · C33 탭에서는 추가 옵션 묶음 · 견적서 추가 옵션 줄을 숨김(흐리게 보여 주지 않음)
      · 2026-11-30 patch-821: 고객 요금표 추가옵션 반영 (C99 요금제만 · 월 이용료) — 일일 전송량 1GB당 2,200원 · 디스크 용량 1GB당 2,200원 → 요금 계산 기본 전송량 아래 "일일 전송량 추가", 디스크 용량(기본) 아래 "디스크 용량 추가" 입력 · 견적서 "추가 옵션" 줄(항목별 금액) · 예전 초과 전송량 1GB당 50원 입력 · 견적 줄 삭제(단가 없음 · 초과분 후불은 문구로만) · C33 탭은 옵션 입력 끔
      · 2026-11-30 patch-820: 요금 계산 추가 전송량 기본값 300 → 0 (처음 합계 = C99 기본 요금 99,000원)
@@ -501,7 +502,7 @@
           </div>
         </div>
         <div class="hq-addon">   <!-- [개발 전달] patch-822 추가 옵션 묶음 = C99 요금제만 · C33 탭에서는 묶음째 숨김 (hidden) -->
-          <span class="hq-lb">추가 옵션 · C99 요금제만</span>
+          <span class="hq-lb">추가 옵션</span>
           <div class="hq-opts">
             <div class="hq-row hq-opt-row"><span><b>일일 전송량 추가</b><small>1GB당 월 2,200원</small></span><span class="hq-step" data-step="1" data-per="1" data-rate="2200" data-max="1000"><label class="hq-num"><input class="w-input" type="number" inputmode="numeric" min="0" max="1000" step="1" value="0" aria-label="일일 전송량 추가 (GB)"><i>GB</i></label></span></div>   <!-- [개발 전달] patch-821 추가옵션 = C99 요금제만 · 1GB당 월 2,200원 (일일 전송량 · 디스크 용량 같은 단가) -->
             <div class="hq-row hq-opt-row"><span><b>디스크 용량 추가</b><small>1GB당 월 2,200원</small></span><span class="hq-step" data-step="1" data-per="1" data-rate="2200" data-max="1000"><label class="hq-num"><input class="w-input" type="number" inputmode="numeric" min="0" max="1000" step="1" value="0" aria-label="디스크 용량 추가 (GB)"><i>GB</i></label></span></div>   <!-- [개발 전달] patch-810 요금제별 기본 전송량 · 디스크 = 탭 버튼 data-tr · data-day · data-disk -->   <!-- [개발 전달] patch-710 기본 제공량은 입력 없이 오른쪽에 표시 · 아래 줄에 기본을 넘는 추가 전송량만 입력 -->
