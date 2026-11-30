@@ -232,7 +232,7 @@ if (pnav) {
 <tr hidden><!-- patch-798 창업 · 맞춤 패키지 숨김 (내용 보관) --><td><span class="num">-</span></td><td><b>창업 · 맞춤 패키지</b></td><td>히어로 = 마케팅 · 호스팅 공통 히어로 (페이지 전환 탭 · 키워드 교체 카피) · 창업 패키지 카드 = 요금 카드 공통 부품 · 맞춤 패키지 선택 요소 = 공통 체크박스 · 라디오</td><td><a href="https://www.wisa.co.kr/build/package">build/package</a></td></tr>
 <tr><td><span class="num">1</span></td><td><b>푸터 도메인 메뉴 아이콘</b></td><td>도메인 등록 · 연장 · 관리 이름 옆에 바깥 이동 아이콘(↗)</td><td>모든 페이지 푸터</td></tr>
 <tr><td><span class="num">2</span></td><td><b>메인 쇼핑몰 타입 이미지</b></td><td>“어떤 쇼핑몰이든, 부스터 하나로” 카드 이미지 8장을 HTML 화면으로 교체 (글자 선명) · 카드 호버 시 화면 1.03배 확대</td><td>메인 <code>.rn-mt-img</code></td></tr>
-<tr><td><span class="num">3</span></td><td><b>메인 히어로 사진 흐림</b></td><td>떠다니는 카드 위치를 정수 px 로 · 마우스 기울기 삭제 (사진이 반 픽셀씩 밀려 그려져 흐려짐) · 모델 사진 파일 교체</td><td>메인 <code>main-hero.js</code> · <code>main-hero-saas.webp</code></td></tr>
+<tr><td><span class="num">3</span></td><td><b>메인 히어로 사진 흐림</b></td><td>떠다니는 카드 위치를 정수 px 로 · 마우스 기울기 삭제 (사진이 반 픽셀씩 밀려 그려져 흐려짐) · 음표 타일을 움직이는 GIF 로 교체</td><td>메인 <code>main-hero.js</code> · <code>main-hero-notes.gif</code></td></tr>
 </tbody></table></div>
 
     <!-- patch-798 창업 · 맞춤 패키지 숨김 (다시 보이게 하려면 아래 div 의 hidden 을 지우고 번호 · 탭 이름을 되돌림) -->
@@ -289,10 +289,11 @@ if (pnav) {
     <p>메인 “어떤 쇼핑몰이든, 부스터 하나로” 카드 이미지 8장(<code>.rn-mt-pic</code> · 390 × 320 PNG)을 <b>HTML 화면(<code>.mt-art</code>)</b>으로 바꿉니다. 글자 · 도형은 HTML 로, 사진 · 로고만 원본 이미지로 그려 어떤 화면 배율에서도 글자가 또렷합니다. 카드에 마우스를 올리면 화면이 살짝 커집니다.</p>
     <h3>미리보기</h3>
     <div style="max-width:1100px;border:1px solid var(--gray-200);border-radius:12px;overflow:hidden"><iframe src="assets/fix-malltype/demo.html" title="쇼핑몰 타입 카드 화면 미리보기" style="display:block;width:100%;height:700px;border:0" loading="lazy"></iframe></div>
-    <p class="note"><a href="assets/fix-malltype/demo.html" target="_blank" rel="noopener">새 창으로 보기</a> · 카드에 마우스를 올리면 호버 확대</p>
+    <p class="note"><a href="assets/fix-malltype/demo.html" target="_blank" rel="noopener">새 창으로 보기</a> · 카드에 마우스를 올리면 호버 확대 · 데모에서는 마우스를 올린 카드를 포커스 카드로 보고 GIF 가 움직임</p>
     <div class="tbl"><table class="spec"><thead><tr><th>항목</th><th>규격</th></tr></thead><tbody>
 <tr><td>화면 크기</td><td>390 × 320 무대를 이미지 칸(<code>.rn-mt-img</code>) 가운데에 놓고 칸에 맞춰 축소 · <code>s = min(1, 칸 폭 ÷ 390, 칸 높이 ÷ 320)</code> (확대 없음 · 비율 유지 · 칸 크기가 바뀌면 다시 계산)</td></tr>
 <tr><td>호버</td><td>카드(<code>.rn-mt-card</code>)에 마우스를 올리면 화면 1.03배 · 0.7초 <code>cubic-bezier(.22, 1, .36, 1)</code></td></tr>
+<tr><td>움직이는 이미지</td><td>글로벌 지구 · 콘텐츠 음표 GIF 는 가운데 포커스 카드(<code>.rn-mt-card.is-active</code>)에서만 움직이고, 나머지 카드는 첫 장면 PNG(멈춤) · js 가 카드 클래스를 보고 자동으로 바꿈 · 움직임 줄이기 설정이면 항상 멈춤</td></tr>
 <tr><td>이미지 칸</td><td>지금 그대로 (376 × 300 · 모서리 16 · Gray 100 바탕) · <code>position: relative; overflow: hidden;</code> 만 있으면 됨</td></tr>
 <tr><td>글꼴</td><td>페이지 글꼴(Pretendard) 상속</td></tr>
 </tbody></table></div>
@@ -300,7 +301,7 @@ if (pnav) {
     <div class="tbl"><table><thead><tr><th>파일</th><th>내용</th></tr></thead><tbody>
 <tr><td><a href="assets/fix-malltype/malltype-cards.css" download>malltype-cards.css</a></td><td>카드 화면 스타일 8종 · 호버 확대</td></tr>
 <tr><td><a href="assets/fix-malltype/malltype-cards.js" download>malltype-cards.js</a></td><td>카드 화면 마크업 8종을 채우고 칸 크기에 맞춰 축소</td></tr>
-<tr><td><code>assets/fix-malltype/mt/</code> (43개)</td><td>사진 · 로고 원본 (피그마에서 받은 파일) → <code>/assets/img/main/malltype/mt/</code> 에 넣음 · 다른 위치면 js 맨 위 <code>M</code> 경로만 바꿈</td></tr>
+<tr><td><code>assets/fix-malltype/mt/</code> (45개)</td><td>사진 · 로고 원본 (피그마에서 받은 파일) → <code>/assets/img/main/malltype/mt/</code> 에 넣음 · 다른 위치면 js 맨 위 <code>M</code> 경로만 바꿈</td></tr>
 </tbody></table></div>
     <h3>바꿀 코드</h3>
     <p>이미지 태그를 <code>.mt-art</code> 칸으로 바꾸고 <code>data-mt</code> 에 카드 이름을 적습니다. 8장 모두 같은 방식입니다.</p>
@@ -339,15 +340,19 @@ c.el.style.rotate = `${rot.toFixed(2)}deg`;
 /* 신규 — 위치는 정수 px, 기울기는 쓰지 않음 */
 c.el.style.translate = `${Math.round(c.tx)}px ${Math.round(c.ty + fl - sc * c.depth * 1.6)}px`;</pre></div>
     <p class="note">움직임 폭 · 속도 · 마우스 따라가기는 그대로이고, 1px 단위로 움직입니다 (움직임이 느려 끊겨 보이지 않음).</p>
-    <h3>모델 사진 파일 교체</h3>
-    <p>지금 파일은 원본을 한 번 줄여 저장한 것이라 세부가 약간 뭉개져 있어, 피그마 원본(1537 × 1023)에서 표시 크기의 정확히 2배로 다시 만들었습니다. 구도 · 이름은 같습니다.</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:620px">
-      <figure style="margin:0"><img src="https://www.wisa.co.kr/assets/img/main/hero/main-hero-saas.webp" alt="기존" style="display:block;width:100%;border-radius:20px"><figcaption class="note">기존 600 × 560 · 18KB</figcaption></figure>
-      <figure style="margin:0"><img src="../assets/main/hero/main-hero-saas.webp" alt="신규" style="display:block;width:100%;border-radius:20px"><figcaption class="note">신규 592 × 552 · 33KB</figcaption></figure>
+    <!-- patch-803 모델 사진 교체 삭제 (홈페이지 사진은 원래 고해상) · 음표 타일 GIF 교체 추가 -->
+    <h3>음표 타일 움직이는 이미지로 교체</h3>
+    <p>음악 사진 옆 분홍 음표 타일의 이미지를 멈춘 그림(<code>main-hero-notes.webp</code> · 80 × 80)에서 피그마 원본의 <b>움직이는 GIF</b>(<code>main-hero-notes.gif</code> · 512 × 512)로 바꿉니다. 타일 크기 · 색 · 위치 · CSS 는 그대로입니다.</p>
+    <div style="display:flex;gap:40px;align-items:flex-end">
+      <figure style="margin:0;text-align:center"><span style="display:inline-block;padding:9px;border-radius:8px;background:linear-gradient(163.5deg,#fa6696 1%,#ff6352 89%)"><img src="../assets/main/hero/main-hero-notes-old.webp" alt="기존" style="display:block;width:40px;height:40px;mix-blend-mode:plus-lighter"></span><figcaption class="note">기존 main-hero-notes.webp (멈춤)</figcaption></figure>
+      <figure style="margin:0;text-align:center"><span style="display:inline-block;padding:9px;border-radius:8px;background:linear-gradient(163.5deg,#fa6696 1%,#ff6352 89%)"><img src="../assets/main/hero/main-hero-notes.gif" alt="신규" style="display:block;width:40px;height:40px;mix-blend-mode:plus-lighter"></span><figcaption class="note">신규 main-hero-notes.gif (움직임)</figcaption></figure>
     </div>
-    <p>파일: <a href="../assets/main/hero/main-hero-saas.webp" download>main-hero-saas.webp</a> → <code>/assets/img/main/hero/main-hero-saas.webp</code> 에 같은 이름으로 덮어쓰기 (캐시 때문에 바로 안 바뀌면 주소 끝에 <code>?v=2</code>).</p>
+    <p>파일: <a href="../assets/main/hero/main-hero-notes.gif" download>main-hero-notes.gif</a> (98KB) → <code>/assets/img/main/hero/main-hero-notes.gif</code> 에 넣음</p>
+    <div class="code"><button type="button" data-copy="c-hero-notes">복사</button><pre id="c-hero-notes">/* main-hero.js — 음악 묶음 장식 (I() 가 앞에 main-hero- 를 붙임) */
+/* 기존 */ deco: [`&lt;span class="rn-hero-notes"&gt;${I('notes.webp')}&lt;/span&gt;`],
+/* 신규 */ deco: [`&lt;span class="rn-hero-notes"&gt;${I('notes.gif')}&lt;/span&gt;`],</pre></div>
 </section>
-    <p class="foot">마지막 수정 2026-11-27 · 기존 값은 wisa.co.kr 화면에서 잰 값입니다. 신규 값이 바뀌면 이 페이지와 각 시안 HTML 맨 위 [개발 전달] 주석을 같이 고칩니다.</p>
+    <p class="foot">마지막 수정 2026-11-30 · 기존 값은 wisa.co.kr 화면에서 잰 값입니다. 신규 값이 바뀌면 이 페이지와 각 시안 HTML 맨 위 [개발 전달] 주석을 같이 고칩니다.</p>
   </div>
 </main>
 <script src="assets/docs.js"></script>
