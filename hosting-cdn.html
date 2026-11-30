@@ -22,6 +22,7 @@
 <style>
   /* =====================================================================
      [개발 전달] CDN (호스팅 부가서비스 · 로컬 작업 · 고객 공유 전)
+     · 2026-11-30 patch-825: 요금 계산 디스크 용량 → 기본 디스크 용량 · 추가 옵션 줄을 기본 줄과 같은 목록 안으로(간격 · 점선 같게 · .hq-addon = display contents)
      · 2026-11-30 patch-824: 요금 계산 묶음 제목(기본 제공 · 추가 옵션) 삭제
      · 2026-11-30 patch-823: 요금 계산 묶음 제목 "추가 옵션 · C99 요금제만" → "추가 옵션"
      · 2026-11-30 patch-822: 요금 계산 묶음 나눔 — "기본 제공"(기본 전송량 · 디스크 용량 값만) / "추가 옵션 · C99 요금제만"(일일 전송량 · 디스크 용량 입력 모음) · C33 탭에서는 추가 옵션 묶음 · 견적서 추가 옵션 줄을 숨김(흐리게 보여 주지 않음)
@@ -325,7 +326,11 @@
   /* @region hq-cond (patch-615): 결제 · 약정 조건 카드 4개 — 계산 박스 아래 · 칸 이름 14 Gray 600 · 값 20/700 Black · 흰 카드 Gray 200 테두리 모서리 16 */
   /* @endregion hq-cond */
   .hq-plan { margin-bottom: 0; }   /* patch-806 상품 탭 = 공통 .w-tab full 그대로 */
+  .hq-addon { display: contents; }   /* patch-825 추가 옵션 줄 = 기본 줄과 같은 목록 (간격 · 점선 같게) */
   .hq-addon[hidden], .hq-opt-dl[hidden] { display: none; }   /* patch-822 C33 = 추가 옵션 숨김 */
+  .hq-opts:has(> .hq-addon[hidden]) > .hq-row:nth-last-child(2) { padding-bottom: 0; border-bottom: 0; }   /* patch-825 C33 = 기본 디스크 줄이 마지막 */
+  .hq-opts > .hq-addon > .hq-row:first-child { padding-top: 12px; }   /* patch-825 추가 옵션 첫 줄도 다른 줄과 같은 위 여백 */
+  @media (max-width: 1023px) { .hq-opts > .hq-addon > .hq-row:first-child { padding-top: 16px; } }
   /* @endregion host-quote */
   .hb-ck li b { font-weight: 700; color: var(--black); }   /* patch-814 기본 포함 스펙 값 강조 (li 가 flex 라 글자는 span 으로 묶음) */
 </style>
@@ -498,13 +503,11 @@
         <div>
           <div class="hq-opts">
             <div class="hq-row"><span><b>기본 전송량</b><small class="hq-inc-note">일 250GB · 넘어도 차단 없음</small></span><span class="hq-inc hq-inc-tr">월 7,500GB</span></div>
-            <div class="hq-row"><span><b>디스크 용량</b><small>월 요금에 포함</small></span><span class="hq-inc hq-inc-disk">100GB</span></div>
-          </div>
-        </div>
-        <div class="hq-addon">   <!-- [개발 전달] patch-822 추가 옵션 묶음 = C99 요금제만 · C33 탭에서는 묶음째 숨김 (hidden) -->
-          <div class="hq-opts">
-            <div class="hq-row hq-opt-row"><span><b>일일 전송량 추가</b><small>1GB당 월 2,200원</small></span><span class="hq-step" data-step="1" data-per="1" data-rate="2200" data-max="1000"><label class="hq-num"><input class="w-input" type="number" inputmode="numeric" min="0" max="1000" step="1" value="0" aria-label="일일 전송량 추가 (GB)"><i>GB</i></label></span></div>   <!-- [개발 전달] patch-821 추가옵션 = C99 요금제만 · 1GB당 월 2,200원 (일일 전송량 · 디스크 용량 같은 단가) -->
-            <div class="hq-row hq-opt-row"><span><b>디스크 용량 추가</b><small>1GB당 월 2,200원</small></span><span class="hq-step" data-step="1" data-per="1" data-rate="2200" data-max="1000"><label class="hq-num"><input class="w-input" type="number" inputmode="numeric" min="0" max="1000" step="1" value="0" aria-label="디스크 용량 추가 (GB)"><i>GB</i></label></span></div>   <!-- [개발 전달] patch-810 요금제별 기본 전송량 · 디스크 = 탭 버튼 data-tr · data-day · data-disk -->   <!-- [개발 전달] patch-710 기본 제공량은 입력 없이 오른쪽에 표시 · 아래 줄에 기본을 넘는 추가 전송량만 입력 -->
+            <div class="hq-row"><span><b>기본 디스크 용량</b><small>월 요금에 포함</small></span><span class="hq-inc hq-inc-disk">100GB</span></div>
+            <div class="hq-addon">   <!-- [개발 전달] patch-822 추가 옵션 묶음 = C99 요금제만 · C33 탭에서는 묶음째 숨김 (hidden) -->
+              <div class="hq-row hq-opt-row"><span><b>일일 전송량 추가</b><small>1GB당 월 2,200원</small></span><span class="hq-step" data-step="1" data-per="1" data-rate="2200" data-max="1000"><label class="hq-num"><input class="w-input" type="number" inputmode="numeric" min="0" max="1000" step="1" value="0" aria-label="일일 전송량 추가 (GB)"><i>GB</i></label></span></div>   <!-- [개발 전달] patch-821 추가옵션 = C99 요금제만 · 1GB당 월 2,200원 (일일 전송량 · 디스크 용량 같은 단가) -->
+              <div class="hq-row hq-opt-row"><span><b>디스크 용량 추가</b><small>1GB당 월 2,200원</small></span><span class="hq-step" data-step="1" data-per="1" data-rate="2200" data-max="1000"><label class="hq-num"><input class="w-input" type="number" inputmode="numeric" min="0" max="1000" step="1" value="0" aria-label="디스크 용량 추가 (GB)"><i>GB</i></label></span></div>   <!-- [개발 전달] patch-810 요금제별 기본 전송량 · 디스크 = 탭 버튼 data-tr · data-day · data-disk -->   <!-- [개발 전달] patch-710 기본 제공량은 입력 없이 오른쪽에 표시 · 아래 줄에 기본을 넘는 추가 전송량만 입력 -->
+            </div>
           </div>
         </div>
       </div>
