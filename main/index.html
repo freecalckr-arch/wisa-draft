@@ -1289,6 +1289,14 @@
 @media (prefers-reduced-motion: reduce) { .vh-pn { transition: none; } }
 .vh { bottom: calc(20px + (45px - 44px) / 2 + env(safe-area-inset-bottom, 0px)); }
 @media (max-width: 767px) { .vh { bottom: calc(9px + (50px - 44px) / 2 + env(safe-area-inset-bottom, 0px)); } }
+
+  /* v3-38 ① 낮은 PC 화면: 쇼핑몰 타입 이미지 칸 높이 줄임 */
+  @media (min-width: 1024px) { .malltype .mt-img { height: clamp(220px, calc(100vh - var(--header-h) - 494px), 300px); height: clamp(220px, calc(100svh - var(--header-h) - 494px), 300px); } }
+  /* v3-38 ② 맨 위/아래 버튼: 1439 이하는 제작상담 버튼 위 */
+  @media (max-width: 1439px) { .page-nav { top: auto; bottom: calc(20px + 45px + 12px + env(safe-area-inset-bottom, 0px)); transform: none; } }
+  @media (max-width: 767px) { .page-nav { right: 20px; bottom: calc(9px + 50px + 12px + env(safe-area-inset-bottom, 0px)); } }
+  /* v3-38 ④ 모바일 타이틀 26 */
+  @media (max-width: 767px) { .sec-title h2, .cta-copy h2 { font-size: 26px; } }
 </style>
 
 <header class="header">
@@ -1329,7 +1337,7 @@
       </div>
       <div class="hero-btns"><a class="btn" href="#malltype">쇼핑몰 데모</a><a class="btn btn-dark" href="#solution">관리자 데모</a></div>
     </div>
-    <p class="trust">Trusted by 1,000+ businesses</p>
+    <p class="trust">Trusted by 30,000+ Brands</p>
     <div class="marquee" aria-hidden="true"><div class="m-track" id="mTrack"></div></div>
   </section>
 
@@ -1411,7 +1419,7 @@
     <div class="container">
       <div class="sec-title rv">
         <h2>우리와 함께 <br class="mo-br">성장한 브랜드</h2>
-        <p>20년 동안 10,000개의 고객사가 WISA와 함께 성장해 왔습니다.</p>
+        <p>21년 동안 30,000+ 고객사가 WISA와 함께 성장해 왔습니다.</p>
       </div>
     </div>
     <div class="br-rows rv" style="--d:120ms" id="brRows"></div>

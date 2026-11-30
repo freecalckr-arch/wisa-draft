@@ -2181,6 +2181,8 @@ img, video { max-width: 100%; display: block; }
 .page-nav.dark i { background: var(--gray-700); }
 @media (min-width: 768px) and (max-width: 1023px) { .page-nav { right: 30px; } }
 @media (max-width: 767px) { .page-nav { right: 14px; padding: 3px; } .page-nav button { width: 32px; height: 32px; } }
+@media (max-width: 1439px) { .page-nav { top: auto; bottom: calc(var(--consult-b, 20px) + var(--consult-h, 45px) + 12px + env(safe-area-inset-bottom, 0px)); transform: none; } }   /* patch-804 1439 이하 = 상담 버튼 위 12 (가운데 두면 카드 · 버튼을 덮음) */
+@media (max-width: 767px) { .page-nav { right: 20px; } }   /* patch-804 모바일 = 상담 버튼(50 원) 가운데 줄 */
 /* 진단·해결·점검: 스크롤 진행 라인 (점선 위로 파란 실선이 차오름 · 닿은 번호 원이 켜짐) */
 .steprow:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 52px; bottom: 12px; width: 2px; border-radius: 1px; background: var(--primary-600); transform-origin: 50% 0; transform: scaleY(var(--p, 0)); }
 .sr-no { position: relative; z-index: 1; transition: background .3s, border-color .3s, color .3s; }

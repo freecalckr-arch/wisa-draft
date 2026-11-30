@@ -130,6 +130,7 @@
     <p>기존 홈페이지는 페이지마다 모바일 타이틀 크기가 다릅니다. <b>28 인 페이지만</b> 고치면 됩니다.</p>
     <div class="tbl"><table><thead><tr><th>페이지</th><th>지금 모바일 타이틀</th><th>할 일</th></tr></thead><tbody>
 <tr><td>solution/cloud · enterprise · brand (솔루션)</td><td>28</td><td><span class="tag">26 으로</span></td></tr>
+<tr><td>메인 (영역 · CTA 타이틀 <code>.rn-sec-title h2</code> · <code>.rn-cta-copy h2</code>)</td><td>28</td><td><span class="tag">26 으로</span> · <a href="#tab=부분 개선">부분 개선 6</a></td></tr>
 <tr><td>marketing/consulting · adTech · build/buildService (마케팅 · 구축)</td><td>26</td><td><span class="tag ok">그대로</span></td></tr>
 <tr><td>그 밖의 서브페이지</td><td colspan="2">같은 기준으로 확인 · 28 이면 26 으로</td></tr>
 </tbody></table></div>
@@ -152,9 +153,9 @@
     <div class="tbl"><table><thead><tr><th>항목</th><th>기존 <code>#scroll_top</code></th><th>신규 <code>.page-nav</code></th></tr></thead><tbody>
 <tr><td>버튼</td><td>맨 위로 1개 · 로켓 그림(scroll_top2.svg · 호버 scroll_top_hover2.svg)</td><td><b>맨 위로 · 맨 아래로 2개</b> · 화살표 아이콘 18 (선 1.8) · 사이 구분선 16 × 1 Gray 200</td></tr>
 <tr><td>모양</td><td>50 × 72 그림 (모바일 45 × 64)</td><td><b>흰 알약</b> · 안쪽 여백 4 · 버튼 원 36 (모바일 여백 3 · 버튼 32) · 테두리 1 Gray 200 + 그림자 0 8 24 rgba(16,24,40,.1)</td></tr>
-<tr><td>위치 PC</td><td>오른쪽 80 · 아래 75 (상담 버튼 위)</td><td><b>오른쪽 50 · 세로 가운데</b> (top 50% · translateY(−50%))</td></tr>
-<tr><td>위치 태블릿</td><td>오른쪽 60 · 아래 75</td><td><b>오른쪽 30 · 세로 가운데</b></td></tr>
-<tr><td>위치 모바일</td><td>오른쪽 17 · 아래 70</td><td><b>오른쪽 14 · 세로 가운데</b></td></tr>
+<tr><td>위치 PC</td><td>오른쪽 80 · 아래 75 (상담 버튼 위)</td><td><b>1440 이상 = 오른쪽 50 · 세로 가운데</b> (top 50% · translateY(−50%)) / <b>1024~1439 = 오른쪽 50 · 상담 버튼 위 12</b> (아래 20 + 45 + 12 = 77)</td></tr>
+<tr><td>위치 태블릿</td><td>오른쪽 60 · 아래 75</td><td><b>오른쪽 30 · 상담 버튼 위 12</b> (아래 77)</td></tr>
+<tr><td>위치 모바일</td><td>오른쪽 17 · 아래 70</td><td><b>오른쪽 20 · 상담 버튼 위 12</b> (아래 9 + 50 + 12 = 71 · 상담 버튼 50 원과 가운데 줄)</td></tr>
 <tr><td>나타남</td><td>슬라이드 인 · 아웃 애니메이션</td><td>200px 넘게 스크롤하면 <b>서서히 나타남</b> (opacity 0.3초)</td></tr>
 <tr><td>상태</td><td>호버 = 그림 교체</td><td>호버 = 원 바탕 #f5faff · 화살표 Primary 700 / 맨 위에서는 위 버튼, 맨 아래에서는 아래 버튼 비활성(Gray 300)</td></tr>
 <tr><td>숨김</td><td>-</td><td>상담 창 · 모바일 메뉴가 열리면 숨김</td></tr>
@@ -184,6 +185,9 @@
 .page-nav.dark i { background: var(--gray-700); }
 @media (min-width: 768px) and (max-width: 1023px) { .page-nav { right: 30px; } }
 @media (max-width: 767px) { .page-nav { right: 14px; padding: 3px; } .page-nav button { width: 32px; height: 32px; } }
+/* 1439 이하: 화면 가운데에 두면 카드 · 버튼을 덮어 상담 버튼 위로 */
+@media (max-width: 1439px) { .page-nav { top: auto; bottom: calc(77px + env(safe-area-inset-bottom, 0px)); transform: none; } }
+@media (max-width: 767px) { .page-nav { right: 20px; bottom: calc(71px + env(safe-area-inset-bottom, 0px)); } }
 
 /* 스크립트: 200px 넘게 스크롤하면 표시 · 끝에서는 해당 버튼 비활성 · 누르면 맨 위 / 맨 아래로 */
 const pnav = document.querySelector('.page-nav');
@@ -233,6 +237,9 @@ if (pnav) {
 <tr><td><span class="num">1</span></td><td><b>푸터 도메인 메뉴 아이콘</b></td><td>도메인 등록 · 연장 · 관리 이름 옆에 바깥 이동 아이콘(↗)</td><td>모든 페이지 푸터</td></tr>
 <tr><td><span class="num">2</span></td><td><b>메인 쇼핑몰 타입 이미지</b></td><td>“어떤 쇼핑몰이든, 부스터 하나로” 카드 이미지 8장을 HTML 화면으로 교체 (글자 선명) · 카드 호버 시 화면 1.03배 확대</td><td>메인 <code>.rn-mt-img</code></td></tr>
 <tr><td><span class="num">3</span></td><td><b>메인 히어로 사진 흐림</b></td><td>떠다니는 카드 위치를 정수 px 로 · 마우스 기울기 삭제 (사진이 반 픽셀씩 밀려 그려져 흐려짐) · 음표 타일을 움직이는 GIF 로 교체</td><td>메인 <code>main-hero.js</code> · <code>main-hero-notes.gif</code></td></tr>
+<tr><td><span class="num">4</span></td><td><b>메인 쇼핑몰 타입 아래 잘림</b></td><td>노트북처럼 화면 높이가 낮으면 섹션 아래(포커스 틀 · 자세히보기)가 잘리고 섹션 넘김 스크롤 때문에 볼 수 없음 → 이미지 칸 높이를 화면에 맞춰 줄임</td><td>메인 <code>.rn-mt-img</code></td></tr>
+<tr><td><span class="num">5</span></td><td><b>맨 위 · 맨 아래 버튼 위치</b></td><td>1439 이하에서 화면 가운데 버튼이 카드 · 버튼을 덮음 → 상담 버튼 위로</td><td>모든 페이지 <code>.page-nav</code></td></tr>
+<tr><td><span class="num">6</span></td><td><b>메인 모바일 타이틀</b></td><td>모바일 영역 · CTA 타이틀 28 → 26 (기존 수정 › 모바일 타이틀과 같은 기준)</td><td>메인 <code>.rn-sec-title h2</code> · <code>.rn-cta-copy h2</code></td></tr>
 </tbody></table></div>
 
     <!-- patch-798 창업 · 맞춤 패키지 숨김 (다시 보이게 하려면 아래 div 의 hidden 을 지우고 번호 · 탭 이름을 되돌림) -->
@@ -351,6 +358,35 @@ c.el.style.translate = `${Math.round(c.tx)}px ${Math.round(c.ty + fl - sc * c.de
     <div class="code"><button type="button" data-copy="c-hero-notes">복사</button><pre id="c-hero-notes">/* main-hero.js — 음악 묶음 장식 (I() 가 앞에 main-hero- 를 붙임) */
 /* 기존 */ deco: [`&lt;span class="rn-hero-notes"&gt;${I('notes.webp')}&lt;/span&gt;`],
 /* 신규 */ deco: [`&lt;span class="rn-hero-notes"&gt;${I('notes.gif')}&lt;/span&gt;`],</pre></div>
+    <!-- patch-804 홈페이지(wisa.co.kr) 1100 × 800 · 820 · 390 에서 확인한 것 -->
+    <h2 id="fix-mt-height">4. 메인 쇼핑몰 타입 아래 잘림</h2>
+    <p>홈페이지 쇼핑몰 타입 섹션은 내용 높이가 <b>798</b> 로 고정이라, 화면 높이가 860 보다 낮으면(1100 × 800 · 1366 × 768 노트북 등) 섹션 아래 포커스 틀 · 자세히보기가 잘립니다. PC 는 섹션 단위로 넘어가는 스크롤이라 잘린 부분을 볼 수 없습니다 (1100 × 800 에서 확인 · 섹션 798 / 보이는 높이 738).</p>
+    <div class="tbl"><table class="spec"><thead><tr><th>항목</th><th>기존</th><th>신규</th></tr></thead><tbody>
+<tr><td>이미지 칸 높이 (PC ≥1024)</td><td>300 고정</td><td><b>화면 높이에 맞춤</b> · <code>화면 − 헤더 62 − 498</code> · 최소 220 · 최대 300 (화면 높이 860 이상은 지금과 같음)</td></tr>
+<tr><td>카드 화면</td><td colspan="2">칸 높이에 맞춰 같이 축소 (부분 개선 2번 HTML 카드 화면 <code>s = min(1, 칸 폭 ÷ 390, 칸 높이 ÷ 320)</code>)</td></tr>
+</tbody></table></div>
+    <div class="code"><button type="button" data-copy="c-mt-h">복사</button><pre id="c-mt-h">@media (min-width: 1024px) {
+  .rn-malltype .rn-mt-img { height: clamp(220px, calc(100svh - var(--header-h) - 498px), 300px); }
+}</pre></div>
+    <p class="note">498 = 섹션 위 60 + 타이틀 101 + 간격 90 + 카드 글자 154 + 아래 93 (이미지 칸을 뺀 높이). 이 높이가 바뀌면 숫자도 같이 바꿉니다.</p>
+
+    <h2 id="fix-pagenav">5. 맨 위 · 맨 아래 버튼 위치</h2>
+    <p>홈페이지 맨 위 · 맨 아래 버튼은 모든 화면에서 오른쪽 세로 가운데라, 1439 이하에서는 내용 위를 덮습니다 (1100 = 솔루션 Enterprise 카드 · 390 = 쇼핑몰 타입 옆 카드). 1440 이상은 내용 밖이라 그대로 두고, 1439 이하만 상담 버튼 위로 옮깁니다. 규격: <a href="#tab=탑버튼">탑버튼</a> · <a href="button.html#fl-nav">버튼 › 맨 위 · 맨 아래</a></p>
+    <div class="tbl"><table class="spec"><thead><tr><th>구간</th><th>기존</th><th>신규</th></tr></thead><tbody>
+<tr><td>PC (≥1440)</td><td colspan="2">오른쪽 50 · 세로 가운데 (변경 없음)</td></tr>
+<tr><td>PC 최소 (1024~1439)</td><td>오른쪽 50 · 세로 가운데</td><td><b>오른쪽 50 · 아래 77</b> (상담 버튼 20 + 45 + 간격 12)</td></tr>
+<tr><td>태블릿</td><td>오른쪽 30 · 세로 가운데</td><td><b>오른쪽 30 · 아래 77</b></td></tr>
+<tr><td>모바일</td><td>오른쪽 14 · 세로 가운데</td><td><b>오른쪽 20 · 아래 71</b> (상담 버튼 9 + 50 + 12 · 50 원 상담 버튼과 가운데 줄)</td></tr>
+</tbody></table></div>
+    <div class="code"><button type="button" data-copy="c-pn-pos">복사</button><pre id="c-pn-pos">@media (max-width: 1439px) { .page-nav { top: auto; bottom: calc(77px + env(safe-area-inset-bottom, 0px)); transform: none; } }
+@media (max-width: 767px) { .page-nav { right: 20px; bottom: calc(71px + env(safe-area-inset-bottom, 0px)); } }</pre></div>
+
+    <h2 id="fix-mo-title">6. 메인 모바일 타이틀</h2>
+    <p>홈페이지 메인 모바일(≤767) 영역 타이틀 · CTA 타이틀이 <b>28</b> 입니다. 서브페이지와 같은 기준(<a href="#tab=모바일 타이틀">모바일 타이틀</a>)으로 <b>26</b> 으로 줄입니다.</p>
+    <div class="code"><button type="button" data-copy="c-mo-main">복사</button><pre id="c-mo-main">@media (max-width: 767px) {
+  .rn-sec-title h2, .rn-cta-copy h2 { font-size: 26px; }
+}</pre></div>
+
 </section>
     <p class="foot">마지막 수정 2026-11-30 · 기존 값은 wisa.co.kr 화면에서 잰 값입니다. 신규 값이 바뀌면 이 페이지와 각 시안 HTML 맨 위 [개발 전달] 주석을 같이 고칩니다.</p>
   </div>
