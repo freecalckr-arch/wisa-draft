@@ -1292,11 +1292,6 @@
 
   /* v3-38 ① 낮은 PC 화면: 쇼핑몰 타입 이미지 칸 높이 줄임 */
   @media (min-width: 1024px) { .malltype .mt-img { height: clamp(220px, calc(100vh - var(--header-h) - 494px), 300px); height: clamp(220px, calc(100svh - var(--header-h) - 494px), 300px); } }
-  /* v3-38 ② 맨 위/아래 버튼: 1439 이하는 제작상담 버튼 위 */
-  @media (max-width: 1439px) { .page-nav { top: auto; bottom: calc(20px + 45px + 12px + env(safe-area-inset-bottom, 0px)); transform: none; } }
-  @media (max-width: 767px) { .page-nav { right: 20px; bottom: calc(9px + 50px + 12px + env(safe-area-inset-bottom, 0px)); } }
-  /* v3-38 ④ 모바일 타이틀 26 */
-  @media (max-width: 767px) { .sec-title h2, .cta-copy h2 { font-size: 26px; } }
 </style>
 
 <header class="header">
