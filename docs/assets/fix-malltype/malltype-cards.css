@@ -1,0 +1,181 @@
+/* 메인 쇼핑몰 타입 카드 화면 (HTML) — 390×320 무대를 이미지 칸에 맞춰 축소 · 폰트 Pretendard (페이지 기본 글꼴 상속) */
+
+.rn-mt-card:hover .mt-art { --z: 1.03; } /* 호버 확대: 카드(링크)에 마우스를 올리면 1.03배 · 0.7초 — 선택자는 홈페이지 카드 클래스로 */
+.mt-art { position: absolute; left: 50%; top: 50%; width: 390px; height: 320px; transform: translate(-50%, -50%) scale(calc(var(--s, 1) * var(--z, 1))); transition: transform .7s cubic-bezier(.22, 1, .36, 1); pointer-events: none; user-select: none; color: #101828; font-family: inherit; }
+.mt-art * { box-sizing: border-box; }
+.mt-art img { display: block; max-width: none; }
+.mt-art .abs { position: absolute; }
+.mt-art .ico-menu { width: 18px; height: 18px; background: linear-gradient(#101828 0 0) 2px 4px / 14px 1.6px no-repeat, linear-gradient(#101828 0 0) 2px 8.2px / 14px 1.6px no-repeat, linear-gradient(#101828 0 0) 2px 12.4px / 14px 1.6px no-repeat; }
+/* 브랜드형 : 원본 620×430 → 318×220 (36, 50) */
+.mta-brand .mk { position: absolute; left: 36px; top: 50px; width: 620px; height: 430px; transform: scale(.5129); transform-origin: 0 0; }
+.mta-brand .win { position: absolute; left: 60px; top: 0; width: 540px; height: 430px; border-radius: 8px; overflow: hidden; background: #fff; }
+.mta-brand .gnb { position: absolute; left: 0; top: 0; width: 540px; height: 30px; background: #fff; }
+.mta-brand .hero { position: absolute; left: 0; top: 30px; width: 540px; height: 400px; object-fit: cover; }
+.mta-brand .tag-line { position: absolute; left: 172px; top: 168px; width: 196px; color: #fff; font-size: 32px; line-height: 43px; font-weight: 400; text-align: center; letter-spacing: -.02em; }
+.mta-brand .col { position: absolute; left: 186px; top: 270px; width: 168px; color: rgba(255,255,255,.9); font-size: 14px; line-height: 17px; text-align: center; }
+.mta-brand .pay { position: absolute; left: 2px; top: 100px; width: 180px; height: 262px; border-radius: 8px; background: #fff; box-shadow: 0 8px 24px rgba(16,24,40,.12); }
+.mta-brand .pd { position: absolute; left: 16px; top: 20px; display: flex; gap: 12px; align-items: center; }
+.mta-brand .pd img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
+.mta-brand .pd b { display: block; font-size: 13px; line-height: 16px; font-weight: 700; }
+.mta-brand .pd em { display: block; margin-top: 4px; font-size: 14px; line-height: 18px; font-weight: 700; font-style: normal; }
+.mta-brand .opts { position: absolute; left: 16px; top: 82px; width: 148px; height: 108px; border-top: 1px solid #eaecf0; border-bottom: 1px solid #eaecf0; }
+.mta-brand .opt { position: absolute; left: 0; height: 26px; }
+.mta-brand .opt i { position: absolute; left: 0; top: 5px; width: 16px; height: 16px; border-radius: 50%; border: 1px solid #d0d5dd; background: #fff; }
+.mta-brand .opt i.on { border: 0; background: radial-gradient(circle, #fff 0 3px, #1570ef 3.5px); }
+.mta-brand .opt img { position: absolute; left: 26px; top: -7px; height: 40px; }
+.mta-brand .btn { position: absolute; left: 16px; top: 208px; width: 148px; height: 34px; border-radius: 2px; background: #000; color: #fff; font-size: 14px; line-height: 34px; font-weight: 500; text-align: center; }
+.mta-brand .store { position: absolute; left: 471px; top: 349.5px; width: 149px; height: 46px; border-radius: 6px; background: #1570ef; color: #fff; display: flex; align-items: center; gap: 8px; padding-left: 14px; font-size: 15px; line-height: 26px; }
+.mta-brand .store svg { width: 24px; height: 24px; flex: none; }
+.mta-brand .cur { position: absolute; left: 552.5px; top: 390.6px; width: 27.4px; height: 37.8px; }
+/* 모바일인앱 : 화면 3개 92×190 */
+.mta-inapp .ph { position: absolute; top: 65px; width: 92px; height: 190px; background: #fff; border-radius: 1px; box-shadow: 0 4px 12px rgba(16,24,40,.06); overflow: hidden; }
+.mta-inapp .ph .ico-menu { position: absolute; right: 13px; top: 7px; transform: scale(.5); transform-origin: 100% 0; }
+.mta-inapp .p1 { left: 45px; } .mta-inapp .p2 { left: 149px; } .mta-inapp .p3 { left: 253px; }
+.mta-inapp .p1 h4 { position: absolute; left: 5px; top: 23px; margin: 0; font-size: 11.5px; line-height: 15px; font-weight: 700; letter-spacing: -.01em; }
+.mta-inapp .p1 .cat { position: absolute; left: 5px; top: 63.5px; display: flex; gap: 3.5px; font-size: 6px; line-height: 8px; color: #344054; }
+.mta-inapp .p1 .cat b { font-weight: 700; color: #101828; }
+.mta-inapp .p1 img { position: absolute; left: 4.5px; top: 79.5px; width: 82.5px; height: 104px; object-fit: cover; }
+.mta-inapp .p2 img { position: absolute; width: 39.5px; height: 50px; object-fit: cover; }
+.mta-inapp .p3 .ph-img { position: absolute; left: 0; top: 0; width: 92px; height: 109px; object-fit: cover; }
+.mta-inapp .p3 .ico-menu { background: linear-gradient(#fff 0 0) 2px 4px / 14px 1.6px no-repeat, linear-gradient(#fff 0 0) 2px 8.2px / 14px 1.6px no-repeat, linear-gradient(#fff 0 0) 2px 12.4px / 14px 1.6px no-repeat; }
+.mta-inapp .p3 h5 { position: absolute; left: 5.5px; top: 116.5px; margin: 0; font-size: 7.5px; line-height: 10px; font-weight: 700; }
+.mta-inapp .p3 .heart { position: absolute; right: 5px; top: 117.5px; width: 8px; height: 8px; }
+.mta-inapp .p3 .mat { position: absolute; left: 5.5px; top: 128.5px; font-size: 5.8px; line-height: 7px; color: #667085; }
+.mta-inapp .p3 .pr { position: absolute; left: 5.5px; top: 139.5px; font-size: 6.4px; line-height: 8px; font-weight: 700; }
+.mta-inapp .p3 .dots { position: absolute; left: 5.5px; top: 154.5px; display: flex; gap: 2.5px; }
+.mta-inapp .p3 .dots i { width: 4.5px; height: 4.5px; border-radius: 50%; }
+.mta-inapp .p3 .buy { position: absolute; left: 5.5px; top: 169.5px; width: 81.5px; height: 13.5px; background: #000; color: #fff; font-size: 7px; line-height: 13.5px; text-align: center; } /* 구매하기 v3-11 6 → 7 */
+
+.mta-b2b .mk { position: absolute; left: 20px; top: 37px; width: 621px; height: 430px; transform: scale(.57); transform-origin: 0 0; }
+.mta-b2b .store { position: absolute; left: 54px; top: 55px; width: 460px; height: 330px; border-radius: 6px; object-fit: cover; }
+.mta-b2b .prod { position: absolute; left: 4px; top: 27px; width: 180px; height: 238px; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #eaecf0, 0 8px 24px rgba(16,24,40,.08); }
+.mta-b2b .prod img { width: 180px; height: 160px; object-fit: cover; }
+.mta-b2b .prod b { position: absolute; left: 14px; top: 176px; font-size: 16px; line-height: 22px; font-weight: 700; }
+.mta-b2b .prod span { position: absolute; left: 14px; top: 202px; font-size: 12.5px; line-height: 16px; color: #475467; }
+.mta-b2b .panel { position: absolute; left: 420px; top: 27px; width: 197px; height: 379px; padding: 0 18px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px #eaecf0, 0 8px 24px rgba(16,24,40,.08); }
+.mta-b2b .hd { display: flex; align-items: center; justify-content: space-between; height: 63px; border-bottom: 1px solid #eaecf0; }
+.mta-b2b .hd b { font-size: 15px; font-weight: 700; }
+.mta-b2b .hd span { padding: 0 9px; border-radius: 99px; background: #eef4ff; color: #3538cd; font-size: 12.5px; line-height: 22px; font-weight: 700; }
+.mta-b2b .sec { height: 77px; padding-top: 16px; border-bottom: 1px solid #eaecf0; }
+.mta-b2b .sec.last { border: 0; }
+.mta-b2b .lb { font-size: 12.5px; line-height: 16px; color: #475467; }
+.mta-b2b .vl { margin-top: 6px; font-size: 13px; line-height: 18px; font-weight: 700; }
+.mta-b2b .vl small { font-size: 12.5px; font-weight: 500; color: #475467; }
+.mta-b2b .vl s { margin-left: 3px; font-size: 12.5px; font-weight: 400; color: #98a2b3; }
+.mta-b2b .rows { margin: 8px -10px 0; }
+.mta-b2b .row { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; height: 29px; padding: 0 10px; border-radius: 4px; font-size: 12px; font-weight: 700; }
+.mta-b2b .row i { font-style: normal; white-space: nowrap; font-size: 12.5px; font-weight: 400; color: #667085; text-align: center; }
+.mta-b2b .row em { font-style: normal; text-align: right; }
+.mta-b2b .row.on { background: #eff4ff; }
+
+.mta-o2o .mk { position: absolute; left: 47px; top: 54px; width: 554px; height: 396px; transform: scale(.536); transform-origin: 0 0; }
+.mta-o2o .win { position: absolute; left: 53px; top: 0; width: 500px; height: 380px; border-radius: 6px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #eaecf0; }
+.mta-o2o .shoe { position: absolute; left: 0; top: 0; width: 245px; height: 380px; object-fit: cover; }
+.mta-o2o .info { position: absolute; left: 275px; top: 60px; width: 195px; }
+.mta-o2o .nm { display: flex; justify-content: space-between; align-items: center; font-size: 17px; line-height: 22px; font-weight: 700; letter-spacing: -.02em; } /* 상품명 v3-18 14 → 17 · 볼드 */
+.mta-o2o .nm svg { width: 15px; height: 15px; }
+.mta-o2o .pr { font-size: 14px; line-height: 20px; font-weight: 700; margin-top: 2px; }
+.mta-o2o hr { margin: 0; border: 0; border-top: 1px solid #eaecf0; }
+.mta-o2o .hr1 { margin-top: 15px; }
+.mta-o2o .ds { margin-top: 15px; font-size: 11.5px; line-height: 15px; color: #667085; letter-spacing: -.02em; word-break: keep-all; }
+.mta-o2o .op { display: flex; align-items: center; margin-top: 12px; height: 22px; font-size: 13px; color: #344054; }
+.mta-o2o .op > span:first-child { width: 55px; flex: none; }
+.mta-o2o .sw { display: flex; gap: 5px; }
+.mta-o2o .sw i { width: 13px; height: 13px; border-radius: 50%; }
+.mta-o2o .sw i.on { box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px #101828; }
+.mta-o2o .sel { flex: 1; display: flex; justify-content: space-between; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; background: #f2f4f7; font-size: 12px; color: #101828; }
+.mta-o2o .sel svg { width: 10px; height: 10px; }
+.mta-o2o .hr2 { margin-top: 15px; }
+.mta-o2o .bt { display: flex; gap: 5px; margin-top: 20px; }
+.mta-o2o .cart { width: 30px; height: 30px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: #f2f4f7; }
+.mta-o2o .cart svg { width: 17px; height: 17px; }
+.mta-o2o .pick { flex: 1; height: 30px; border-radius: 4px; background: #1d2939; color: #fff; font-size: 13px; line-height: 30px; font-weight: 500; text-align: center; }
+.mta-o2o .cur { position: absolute; left: 445px; top: 306px; width: 21px; height: 28px; }
+.mta-o2o .qr { position: absolute; left: 0; top: 156px; width: 130px; height: 238px; padding: 16px 10px 0; border-radius: 15px; background: #fff; box-shadow: 0 0 0 1px #eaecf0, 0 8px 24px rgba(16,24,40,.1); text-align: center; }
+.mta-o2o .qr h6 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; line-height: 16px; font-weight: 700; text-align: left; }
+.mta-o2o .qr h6 svg { width: 12px; height: 12px; }
+.mta-o2o .qr p { margin: 10px 0 0; font-size: 12px; line-height: 15px; color: #475467; }
+.mta-o2o .qr b { display: block; margin-top: 9px; font-size: 15px; line-height: 20px; font-weight: 700; }
+.mta-o2o .qr img { display: block; width: 71px; height: 71px; margin: 12px auto 0; }
+.mta-o2o .qr .done { margin-top: 23px; height: 30px; border-radius: 4px; background: #eaecf0; font-size: 12px; line-height: 30px; font-weight: 500; color: #344054; }
+
+.mta-shopinshop .mk { position: absolute; left: 36px; top: 50px; width: 620px; height: 430px; transform: scale(.5129); transform-origin: 0 0; }
+.mta-shopinshop .ln { position: absolute; left: 0; top: 0; width: 620px; height: 430px; }
+.mta-shopinshop .tl { position: absolute; width: 60px; height: 60px; padding: 4px; border-radius: 16px; background: #fff; }
+.mta-shopinshop .tl img { width: 52px; height: 52px; }
+.mta-shopinshop .ph { position: absolute; left: 155px; top: 0; width: 310px; height: 430px; border-radius: 0 0 8px 8px; background: #fff; }
+.mta-shopinshop .hd { position: absolute; left: 0; right: 0; top: 0; height: 30px; }
+.mta-shopinshop .hd i { position: absolute; top: 5px; width: 20px; height: 20px; border: 1px solid #344054; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.mta-shopinshop .hd i svg { width: 11px; height: 11px; }
+.mta-shopinshop .hd b { position: absolute; left: 0; right: 0; top: 0; line-height: 30px; text-align: center; font-size: 9px; font-weight: 700; letter-spacing: .02em; }
+.mta-shopinshop .bn { position: absolute; left: 10px; top: 36px; width: 290px; height: 173px; border-radius: 6px; overflow: hidden; }
+.mta-shopinshop .bn img { width: 290px; height: 173px; }
+.mta-shopinshop .bn span { position: absolute; left: 0; right: 0; top: 74px; text-align: center; color: #fff; font-size: 21px; line-height: 26px; font-weight: 500; }
+.mta-shopinshop .pd { position: absolute; top: 223px; width: 140px; }
+.mta-shopinshop .pd img { width: 140px; height: 140px; border-radius: 6px; }
+.mta-shopinshop .pd svg { position: absolute; right: 9px; top: 9px; width: 16px; height: 16px; }
+.mta-shopinshop .pd b { display: block; margin: 6px 0 0 4px; font-size: 13px; line-height: 16px; font-weight: 600; }
+.mta-shopinshop .pd span { display: block; margin-left: 4px; font-size: 13px; line-height: 15px; color: #344054; }
+
+.mta-subscription .mk { position: absolute; left: 36px; top: 50px; width: 620px; height: 430px; transform: scale(.5129); transform-origin: 0 0; }
+.mta-subscription .photo { position: absolute; left: 96px; top: 15px; width: 460px; height: 400px; }
+.mta-subscription .cal { position: absolute; left: 34px; top: 84px; width: 250px; height: 220px; border-radius: 8px; background: #fff; box-shadow: 0 8px 24px rgba(16,24,40,.12); }
+.mta-subscription .cal h6 { position: absolute; left: 20px; top: 17px; margin: 0; font-size: 18px; line-height: 22px; font-weight: 700; letter-spacing: -.01em; color: #101828; }
+.mta-subscription .grid { position: absolute; left: 16.5px; top: 45px; display: grid; grid-template-columns: repeat(7, 31px); grid-auto-rows: 26px; }
+.mta-subscription .grid span { display: flex; align-items: center; justify-content: center; font-size: 14px; color: #475467; }
+.mta-subscription .grid .r { color: #d92d20; }
+.mta-subscription .grid .g { color: #b8b8b8; }
+.mta-subscription .grid .on { width: 24px; height: 24px; margin: 1px auto 0; border-radius: 4px; background: #d1e9ff; color: #175cd3; font-weight: 600; }
+.mta-subscription .btn { position: absolute; left: 431px; top: 324px; height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border-radius: 8px; background: linear-gradient(180deg, #fb6587, #ff6356); color: #fff; font-size: 19px; font-weight: 500; white-space: nowrap; }
+.mta-subscription .btn svg { width: 20px; height: 20px; flex: none; }
+.mta-subscription .cur { position: absolute; left: 520px; top: 361px; width: 30px; height: 40px; }
+
+.mta-global .win { position: absolute; width: 126.5px; border-radius: 4px; overflow: hidden; background: #fff; }
+.mta-global .hd { position: relative; height: 25px; display: flex; align-items: center; padding: 0 9px; background: #fff; }
+.mta-global .hd .mn { width: 9px; height: 7px; background: linear-gradient(#344054 0 0) 0 0 / 9px 1px no-repeat, linear-gradient(#344054 0 0) 0 3px / 9px 1px no-repeat, linear-gradient(#344054 0 0) 0 6px / 9px 1px no-repeat; }
+.mta-global .hd .lg { display: block; width: 25.6px; height: 5.9px; margin-left: 8px; }
+.mta-global .hd svg { width: 10px; height: 10px; margin-left: auto; }
+.mta-global .lang { position: relative; height: 113px; padding: 4px 9px 0; background: #1d2939; }
+.mta-global .lang::before { content: ''; position: absolute; right: 9.5px; top: -3px; border: 3px solid transparent; border-top: 0; border-bottom-color: #1d2939; }
+.mta-global .lang li { position: relative; display: flex; align-items: center; height: 24.5px; padding-left: 0; list-style: none; border-bottom: .5px solid #475467; }
+.mta-global .lang li:last-child { border: 0; }
+.mta-global .lang li .fl { width: 15px; height: 15px; margin-right: 4px; flex: none; border-radius: 50%; object-fit: cover; }
+.mta-global .lang b { display: block; font-size: 7px; line-height: 8.5px; font-weight: 500; color: #fff; }
+.mta-global .lang small { display: block; font-size: 6.5px; line-height: 8px; color: #98a2b3; }
+.mta-global .lang svg:not(.fl) { position: absolute; right: 2px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; }
+.mta-global ul { margin: 0; padding: 0; }
+.mta-global .pay { position: absolute; left: 59.5px; top: 198px; width: 126.5px; height: 67.5px; padding: 0 9.5px; border-radius: 4px; background: #fff; }
+.mta-global .pay h6 { margin: 11px 0 0; font-size: 7.5px; line-height: 12px; font-weight: 500; color: #101828; }
+.mta-global .pay hr { margin: 9px 0 0; border: 0; border-top: .5px solid #101828; }
+.mta-global .pay .py { display: block; width: 112px; height: 17px; margin: 8px 0 0; }
+.mta-global .pd { display: block; width: 126.5px; height: 190.5px; object-fit: cover; }
+.mta-global .gl { position: absolute; left: 153px; top: 159px; width: 57px; height: 57px; }
+
+.mta-contents .web { position: absolute; left: 72.5px; top: 59px; width: 261px; height: 195.5px; background: #000; color: #fff; overflow: hidden; }
+.mta-contents .web .dt { position: absolute; left: 9px; top: 7px; display: flex; gap: 1.5px; }
+.mta-contents .web .dt i { width: 2.4px; height: 2.4px; border-radius: 50%; background: #fff; }
+.mta-contents .web nav { position: absolute; top: 7px; font-size: 6.5px; line-height: 7px; letter-spacing: .02em; }
+.mta-contents .web .cd { position: absolute; left: 97.5px; top: 33px; width: 164px; height: 124px; }
+.mta-contents .web h5 { position: absolute; left: 19.5px; top: 79px; margin: 0; font-size: 25px; line-height: 30px; font-weight: 500; letter-spacing: -.02em; white-space: nowrap; }
+.mta-contents .web p { position: absolute; top: 107px; margin: 0; font-size: 6.5px; line-height: 7px; letter-spacing: .02em; white-space: nowrap; }
+.mta-contents .mu { position: absolute; left: 308px; top: 79px; width: 39px; height: 39px; padding: 5px; border-radius: 4.5px; background: linear-gradient(163.5deg, #fa6696 1%, #ff6352 89%); }
+.mta-contents .mu img { width: 29px; height: 29px; mix-blend-mode: plus-lighter; }
+.mta-contents .ph { position: absolute; left: 43px; top: 128px; width: 68px; height: 136px; border-radius: 8px; overflow: hidden; background: linear-gradient(#170c3f, #33208a); color: #fff; }
+.mta-contents .ph .sb { position: absolute; left: 5px; right: 5px; top: 2.2px; display: flex; justify-content: space-between; font-size: 3px; line-height: 4px; font-weight: 600; }
+.mta-contents .ph .bk { position: absolute; left: 3px; top: 9px; width: 4px; height: 4px; }
+.mta-contents .ph .mr { position: absolute; right: 3px; top: 10.5px; display: flex; gap: 1px; }
+.mta-contents .ph .mr i { width: 1.2px; height: 1.2px; border-radius: 50%; background: #fff; }
+.mta-contents .ph h6 { position: absolute; left: 3px; top: 14px; margin: 0; font-size: 6px; line-height: 7px; font-weight: 700; }
+.mta-contents .tk { position: absolute; left: 3px; top: 24px; width: 61.3px; height: 101.6px; border-radius: 1.5px; overflow: hidden; background: #fff; color: #101828; }
+.mta-contents .tk > img { display: block; width: 61.3px; height: 37.3px; object-fit: cover; }
+.mta-contents .tk .k { position: absolute; left: 4.3px; top: 40.3px; font-size: 2.6px; line-height: 3px; color: #6941c6; }
+.mta-contents .tk b { position: absolute; left: 4.3px; top: 43.5px; font-size: 6px; line-height: 7px; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
+.mta-contents .tk .rw { position: absolute; left: 4.3px; right: 3px; display: flex; justify-content: space-between; }
+.mta-contents .tk .rw span { display: flex; flex-direction: column; font-size: 3.4px; line-height: 4px; font-weight: 600; white-space: nowrap; }
+.mta-contents .tk .rw span small { font-size: 2.6px; line-height: 3.4px; font-weight: 400; color: #6941c6; }
+.mta-contents .tk .ds { position: absolute; left: 2px; right: 2px; top: 74.7px; border-top: .4px dashed #d0d5dd; }
+.mta-contents .tk .nt { position: absolute; top: 73.2px; width: 3px; height: 3px; border-radius: 50%; background: #241473; }
+.mta-contents .tk .bc { position: absolute; left: 7.2px; top: 81.4px; width: 46px; height: 8.5px; }
+.mta-contents .btn { position: absolute; left: 255.5px; top: 241.5px; height: 23.5px; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0 8px; border-radius: 3px; background: linear-gradient(90deg, #445dd4, #a769b6); color: #fff; font-size: 8.5px; font-weight: 400; white-space: nowrap; }
+.mta-contents .btn svg { width: 11px; height: 11px; flex: none; }
+.mta-contents .cur { position: absolute; left: 298px; top: 257px; width: 17px; height: 23px; }

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메인 쇼핑몰 타입 카드 화면 (HTML)</title>
+<link rel="stylesheet" href="../../../assets/common/wisa.css?v=794">
+<link rel="stylesheet" href="malltype-cards.css">
+<style>
+  html, body { margin: 0; background: var(--white); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 376px)); gap: 24px; padding: 24px; justify-content: center; }
+  .rn-mt-card { display: block; color: inherit; text-decoration: none; }
+  /* 홈페이지 이미지 칸과 같은 규격 (376 × 300 · 모서리 16 · Gray 100) */
+  .rn-mt-img { position: relative; aspect-ratio: 376 / 300; border-radius: 16px; overflow: hidden; background: var(--gray-100); }
+  .rn-mt-card p { margin: 12px 0 0; font-size: 16px; font-weight: 600; color: var(--gray-900); }
+</style>
+</head>
+<body>
+<div class="grid">
+  <a class="rn-mt-card" href="#"><div class="rn-mt-img"><div class="mt-art" data-mt="brand" role="img" aria-label="브랜드형 쇼핑몰 화면 예시"></div></div><p>브랜드형</p></a>
+  <a class="rn-mt-card" href="#"><div class="rn-mt-img"><div class="mt-art" data-mt="shopinshop" role="img" aria-label="입점형 쇼핑몰 화면 예시"></div></div><p>입점형</p></a>
+  <a class="rn-mt-card" href="#"><div class="rn-mt-img"><div class="mt-art" data-mt="contents" role="img" aria-label="콘텐츠 쇼핑몰 화면 예시"></div></div><p>콘텐츠</p></a>
+  <a class="rn-mt-card" href="#"><div class="rn-mt-img"><div class="mt-art" data-mt="b2b" role="img" aria-label="B2B 쇼핑몰 화면 예시"></div></div><p>B2B</p></a>
+  <a class="rn-mt-card" href="#"><div class="rn-mt-img"><div class="mt-art" data-mt="o2o" role="img" aria-label="O2O 쇼핑몰 화면 예시"></div></div><p>O2O</p></a>
+  <a class="rn-mt-card" href="#"><div class="rn-mt-img"><div class="mt-art" data-mt="global" role="img" aria-label="글로벌 쇼핑몰 화면 예시"></div></div><p>글로벌</p></a>
+  <a class="rn-mt-card" href="#"><div class="rn-mt-img"><div class="mt-art" data-mt="subscription" role="img" aria-label="정기배송 쇼핑몰 화면 예시"></div></div><p>정기배송</p></a>
+  <a class="rn-mt-card" href="#"><div class="rn-mt-img"><div class="mt-art" data-mt="inapp" role="img" aria-label="모바일인앱 쇼핑몰 화면 예시"></div></div><p>모바일인앱</p></a>
+</div>
+<script>window.MT_BASE = 'mt/';</script>
+<script src="malltype-cards.js"></script>
+</body>
+</html>
