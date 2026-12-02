@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="assets/common/wisa.css?v=805">
 <link rel="stylesheet" href="assets/common/badge.css?v=472">   <!-- patch-472: 공통 뱃지 -->
 <link rel="stylesheet" href="assets/common/plan.css?v=797">   <!-- patch-795: 요금 카드 공통 부품 (정가 취소선 .pc-was 추가) -->
-<link rel="stylesheet" href="assets/common/form.css?v=736">   <!-- patch-795: 맞춤 패키지 체크박스 · 라디오 = 공통 .w-check · .w-radio -->
+<link rel="stylesheet" href="assets/common/form.css?v=829">   <!-- patch-795: 맞춤 패키지 체크박스 · 라디오 = 공통 .w-check · .w-radio -->
 <style>
   /* =====================================================================
      [개발 전달] 창업 · 맞춤 패키지 (구축 · /build/package) 개선 시안 — 2026-11-27
@@ -32,13 +32,34 @@
        - 맞춤 패키지 = 기존 구성 · 가격 그대로 · 항목 선택은 공통 체크박스 · 라디오 (assets/common/form.css) · 오른쪽 선택 내역 카드는 PC 에서 따라 내려옴(sticky) · 태블릿 · 모바일은 목록 아래
          솔루션은 하나만 고르는 항목이라 라디오 · 나머지는 체크박스 · 금액은 선택할 때마다 바로 계산 (정가 합계 · 할인 · 총 결제 금액 VAT 포함)
        - 이모지 그룹 제목(🚀 🛒 💳 …) 삭제 → 글자만 (화면 안 아이콘 혼용 정리)
+     · patch-807: 맞춤 패키지 · 창업 패키지 상세의 선택 · 결제 정보 영역 = 기존 홈페이지 디자인 그대로 (신규 디자인 대상 아님 · 위 patch-795 맞춤 패키지 공통 체크박스 안은 되돌림)
+       - 마크업 · 스타일 = 기존 /build/package/473(맞춤) · 494 · 495 · 496(상세) 의 .cnt_fee_info .package (info_box + prc_box) 그대로 · 바탕 연한 블루 · 이모지 묶음 제목 · + 아이콘 · 선택 = 연한 블루 바탕
+       - 상세는 별도 페이지 대신 이 페이지 안에서 전환: 카드 "자세히 보기" → 주소 끝 #basic · #value · #full · 히어로(창업 패키지 문장)는 그대로 · 아래 영역만 상세로 · 브라우저 뒤로 = 카드 목록
+         위 탭 = 전체 · 기본 · 실속 · 풀 (공통 세그먼트 탭 .w-tab · "전체" = 카드 목록)
+         포함 = selected disabled · 미포함 = disabled · 쇼핑몰 스킨 = required (반응형 하나 또는 PC + MOBILE 둘) · 고르기 전 위에 경고 안내(icon_inform warning)
+         [확인 필요] 풀 패키지: 항목 정가 합 4,446,100원 ≠ 홈페이지 정가 4,556,100원 (110,000원 차이) → 홈페이지 금액으로 표시
+       - 장바구니 버튼 = 기존 그대로 (시안: 누르면 글자만 "장바구니에 담았습니다"로 잠깐 바뀜 · 개발 시 기존 cartSubmit 연결)
+       - 맞춤 패키지 버튼도 장바구니 담기 (patch-807)
+    · patch-829: 상세 모달 — 쇼핑몰 스킨 줄(+)을 누르면 기존 스킨 선택 모달 대신 그 줄 바로 아래에 스킨 목록이 펼쳐짐 (세로 240 고정 · 스크롤 · 고르기 = 공통 라디오 .w-radio md · 썸네일 48×36 자리 = 기존 스킨 이미지 · + 누르면 바로 선택(파란 줄) + 첫 번째 스킨 기본 선택 · 다른 스킨 고르면 라디오만 바뀜 · 줄에 "선택한 스킨 · 이름" 표시 · 다시 누르면 선택 해제 · 반응형 ↔ PC+MOBILE 둘 중 하나) · 쇼핑몰 구축 제목 오른쪽 공통 체크박스 "나중에 선택" (체크 시 스킨 고르지 않아도 장바구니) · 패키지 탭 = 왼쪽 박스 안 .w-tab.full · 모달 제목 = 선택 패키지 이름 · 맞춤 · 상세 바탕색 없앰 + 박스 테두리 Gray 200
+     · patch-809: 창업 패키지 상세 = 모달 (카드 목록 위에 뜸 · 페이지 이동 없음)
+       - 카드 "자세히 보기" → 모달 열림 · 주소 끝 #basic · #value · #full (주소로 바로 열어도 모달) · 닫기 = 오른쪽 위 X · 바깥 딤 클릭 · Esc · 브라우저 뒤로
+       - 딤 = 상담 레이어와 같은 검정 30% · 모달 = 최대 1240 × 화면 높이 − 80 · 모서리 16 · 안쪽만 스크롤 (뒤 페이지 스크롤 잠금)
+       - 위 = 제목 "창업 패키지 상세" + 패키지 탭(.w-tab 기본 · 실속 · 풀) + 닫기 · 아래 = 기존 상세 선택 · 결제 정보 그대로 (선택 내역 상자는 모달 안에서 따라 내려옴)
+       - 모바일(≤767) = 화면 전체 모달 · 선택 내역 금액은 아래에 붙음 (기존 모바일과 같음)
+     · patch-808: 창업 패키지 카드 아래 제공 서비스 표 + 자주 묻는 질문 (내용 = 현재 홈페이지 그대로 · 이모지 묶음 제목은 글자만)
+       - 표 = 솔루션 비교 "상세 기능 비교" 표 규격 그대로 (comparison.html .cpt · 항목 칸 280 · 머리줄 고정 · 묶음 줄 · 체크 / 대시) · 값 칸 3개(기본 · 실속 · 풀)
+         머리줄 = 패키지 이름 24/700 + 가격 15 Gray 600 · 기존 항목 설명 말풍선(i 아이콘) 대신 항목 이름 아래 설명 13 Gray 500 로 바로 보임
+         모바일 = 비교 표 모바일과 같은 카드형 (항목 띠 + 값 3칸 · 머리줄 고정 · 화면 가운데 항목 활성 · 스크립트 pk-spec-scroll · pk-spec-stuck)
+       - FAQ = 공통 FAQ(.faq · 기존 홈페이지 양식 · 목록 880) · 첫 질문 열림 · 질문 7개 그대로
+       - 표 · FAQ 는 창업 패키지 목록(#start)에서만 보임 (상세 #basic · #value · #full · 맞춤 #custom 에서는 숨김)
+       - [확인 필요] 앱스토어 디자인: 이 표 설명은 "44만 원 상당" · 상세 화면은 정가 330,000원 → 풀 패키지 정가 110,000원 차이 원인으로 보임
      ===================================================================== */
 
   /* 영역 간격 (히어로 아래 = 마케팅 요금 영역과 같은 80 · 태블릿 · 모바일 60 · 40) */
-  #pk-start, #pk-custom { padding-bottom: 0; }
-  @media (min-width: 1024px) { #pk-start, #pk-custom { padding-top: 80px; } }
-  @media (min-width: 768px) and (max-width: 1023px) { #pk-start, #pk-custom { padding-top: 60px; } }
-  @media (max-width: 767px) { #pk-start, #pk-custom { padding-top: 40px; } }
+  #pk-start, #pk-custom, #pk-detail { padding-bottom: 0; }
+  @media (min-width: 1024px) { #pk-start, #pk-custom, #pk-detail { padding-top: 80px; } }
+  @media (min-width: 768px) and (max-width: 1023px) { #pk-start, #pk-custom, #pk-detail { padding-top: 60px; } }
+  @media (max-width: 767px) { #pk-start, #pk-custom, #pk-detail { padding-top: 40px; } }
   [data-pane][hidden] { display: none !important; }
   /* 규칙 사이트 "페이지에서 보기"(package.html#site-footer)로 열면 푸터만 보임 (검토용 · 개발 구현 대상 아님) */
   body:has(> #site-footer:target) > :not(#site-footer) { display: none !important; }
@@ -68,50 +89,219 @@
   @media (max-width: 767px) { #pk-start .pc-list { gap: 30px; } .pk-foot { margin-top: 30px; } }
   /* @endregion pk-start */
 
-  /* @region pk-custom : 맞춤 패키지 — 왼쪽 항목 묶음 · 오른쪽 선택 내역 */
-  .ck { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; max-width: 1240px; margin-inline: auto; }
-  .ck-groups { display: flex; flex-direction: column; gap: 20px; }
-  .ck-grp { margin: 0; padding: 30px 30px 10px; border: 0; border-radius: 16px; background: var(--white); box-shadow: inset 0 0 0 1px var(--gray-200); }
-  .ck-grp legend { float: left; width: 100%; margin: 0 0 10px; padding: 0; color: var(--gray-900); font-size: 20px; font-weight: 700; line-height: 28px; }
-  .ck-grp legend small { margin-left: 8px; color: var(--gray-500); font-size: 14px; font-weight: 500; }
-  .ck-row { clear: both; display: flex; width: 100%; box-sizing: border-box; padding: 20px 0; border-top: 1px solid var(--gray-100); }
-  .ck-row > span:not(.ck-pr) { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-  .ck-row b { color: var(--gray-900); font-weight: 600; }
-  .ck-row small { color: var(--gray-500); font-size: 14px; line-height: 20px; word-break: keep-all; }
-  .ck-row > .ck-pr { flex: none; display: flex; flex-direction: row; align-items: baseline; gap: 8px; margin-left: 16px; }   /* 정가(취소선) · 판매가 한 줄 → 이름 줄과 높이가 맞음 */
-  .ck-pr s { color: var(--gray-400); font-size: 14px; line-height: 20px; }
-  .ck-pr b { font-size: 16px; line-height: 24px; white-space: nowrap; }
-  .ck-pr b.free { color: var(--primary-600); }
-
-  .ck-sum { position: sticky; top: 100px; padding: 30px; border-radius: 16px; background: var(--white); box-shadow: inset 0 0 0 1px var(--gray-200), 0 12px 32px rgba(16, 24, 40, .06); }
-  .ck-sum h3 { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--gray-900); font-size: 20px; font-weight: 700; line-height: 28px; }
-  .ck-list { display: flex; flex-direction: column; gap: 10px; max-height: 240px; margin: 20px 0 0; padding: 0 0 20px; overflow-y: auto; border-bottom: 1px solid var(--gray-200); list-style: none; }
-  .ck-list li { display: flex; justify-content: space-between; gap: 12px; color: var(--gray-700); font-size: 14px; line-height: 20px; }
-  .ck-list li span:last-child { flex: none; color: var(--gray-900); font-weight: 500; }
-  .ck-list .empty { color: var(--gray-400); }
-  .ck-dl { display: flex; flex-direction: column; gap: 10px; margin: 20px 0 0; }
-  .ck-dl div { display: flex; justify-content: space-between; color: var(--gray-700); font-size: 14px; line-height: 20px; }
-  .ck-dl dt, .ck-dl dd { margin: 0; }
-  .ck-dl dd { color: var(--gray-900); font-weight: 500; }
-  .ck-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--gray-200); color: var(--gray-900); font-size: 14px; font-weight: 600; }
-  .ck-total b { font-size: 26px; font-weight: 700; line-height: 32px; }
-  .ck-total b span { margin-left: 2px; font-size: 18px; font-weight: 600; }
-  .ck-sum .btn { width: 100%; height: 48px; margin-top: 24px; }
-  .ck-hint { margin: 12px 0 0; color: var(--gray-500); font-size: 13px; line-height: 20px; text-align: center; word-break: keep-all; }
-  @media (max-width: 1023px) {
-    .ck { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-    .ck-sum { position: static; }
-  }
+  /* @region pk-custom (patch-807) : 맞춤 패키지 · 상세 선택 · 결제 정보 = 기존 홈페이지 style.css .cnt_fee_info .package 그대로 (헥스값 = 기존 홈페이지 값 · 신규 디자인 대상 아님) */
+  #pk-custom, #pk-detail { padding-bottom: 80px !important; }   /* patch-829: 바탕색 없앰 (기존 연한 블루 #e0f2fe 제거 · 흰 바탕) */
+  .cnt_fee_info .package :is(dl, dt, dd, ul, li, p, del, strong, span, form) { margin: 0; padding: 0; list-style: none; color: #101828; font-size: 16px; line-height: 1.4; }
+  .cnt_fee_info .package :is(.w-tab, .w-check, .w-radio) span { color: inherit; font: inherit; line-height: inherit; }   /* patch-829: 위 기존 홈페이지 초기화(span 색 · 크기)가 공통 탭(.w-tab) · 체크박스(.w-check) 글자를 덮지 않게 */
+  .cnt_fee_info .package .box > dt:has(.w-check) { display: flex; align-items: center; justify-content: space-between; gap: 16px; }   /* patch-829: 쇼핑몰 구축 제목 오른쪽 끝 = 공통 체크박스 md "나중에 선택" (배치만) */
+  /* patch-829: 스킨 + 누르면 그 줄 아래 스킨 목록 펼침 (기존 스킨 선택 모달 대신) · 세로 240 고정 스크롤 · 고르기 = 공통 라디오 .w-radio md · 페이지는 배치만 */
+  .cnt_fee_info .package .info_box .box .package_list > li.sk-panel { display: block; padding: 0; border: 0; background: none !important; cursor: default; }
+  .cnt_fee_info .sk-list { height: 240px; overflow-y: auto; overscroll-behavior: contain; padding: 8px; border: 1px solid var(--gray-200); border-radius: 8px; background: var(--white); }
+  .cnt_fee_info .sk-row { display: flex; align-items: center; padding: 8px 12px; border-radius: 6px; }
+  .cnt_fee_info .sk-row:hover { background: var(--gray-50); }
+  .cnt_fee_info .sk-row > input { margin: 0; }
+  .cnt_fee_info .sk-row > span { min-width: 0; }
+  .cnt_fee_info .sk-row b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }   /* 긴 이름은 한 줄 말줄임 */   /* 썸네일(36)과 한 줄 가운데 정렬 */
+  .cnt_fee_info .sk-th { flex: none; width: 48px; height: 36px; border-radius: 6px; background: var(--gray-100); box-shadow: inset 0 0 0 1px var(--gray-200); }   /* [개발 전달] 스킨 썸네일 자리 = 기존 스킨 이미지 */
+  .cnt_fee_info .package .box > dt .w-check { flex: none; font-weight: 400; white-space: nowrap; }   /* 태블릿 좁은 칸에서 "나중에 선택" 두 줄 방지 */
+  .cnt_fee_info .won::after { display: inline-block; color: inherit; font: inherit; content: "원"; }
+  .cnt_fee_info [data-tooltip] { position: relative; }
+  .cnt_fee_info .package { display: grid; align-items: start; grid-template-columns: 1fr 400px; gap: 20px; }
+  .cnt_fee_info .package .box { padding: 30px 0; }
+  .cnt_fee_info .package .box > dt { padding-bottom: 20px; font-size: 24px; font-weight: 600; }
+  .cnt_fee_info .package .info_box { min-height: 90vh; padding: 0 30px; border: 1px solid var(--gray-200); border-radius: 8px; background: #fff; }   /* patch-829: 바탕색 없앤 대신 테두리 Gray 200 */
+  .cnt_fee_info .package .info_box .box + .box { border-top: 1px dashed #d0d5dd; }
+  .cnt_fee_info .package .info_box .box .package_list { display: grid; grid-template-columns: repeat(1, 1fr); gap: 10px; }
+  .cnt_fee_info .package .info_box .box .package_list > li { display: flex; align-items: center; gap: 20px; padding: 16px 30px; border: 1px solid transparent; border-radius: 8px; text-align: left; cursor: pointer; }
+  .cnt_fee_info .package .info_box .box .package_list > li.disabled { opacity: .5; pointer-events: none; }
+  .cnt_fee_info .package .info_box .box .package_list > li.selected.disabled { opacity: 1; }   /* 상세: 포함 항목은 흐리지 않음 (기존 상세 화면과 같음) */
+  .cnt_fee_info .package .info_box .box .package_list > li:not(.disabled):hover { background-color: #f9fafb; }
+  .cnt_fee_info .package .info_box .box .package_list > li.selected, .cnt_fee_info .package .info_box .box .package_list > li.selected:hover { border-color: #eff8ff; background: #eff8ff !important; }
+  .cnt_fee_info .package .info_box .box .package_list > li.required { border-color: #fda29b; }
+  .cnt_fee_info .package .info_box .box .package_list > li.required:hover { background: #fef3f2; }
+  .cnt_fee_info .package .info_box .box .package_list > li .icon { flex: 0 0 26px; height: 26px; border-radius: 12px; background: #eaecf0 url("https://wfile.wisa.co.kr/_image/renewal/store/icon_plus.svg") no-repeat center / 14px auto; cursor: pointer; }
+  .cnt_fee_info .package .info_box .box .package_list > li:hover .icon { background-color: #d0d5dd; }
+  .cnt_fee_info .package .info_box .box .package_list > li.required .icon { background-color: #fee4e2; }
+  .cnt_fee_info .package .info_box .box .package_list > li.selected .icon { background-image: url("https://wfile.wisa.co.kr/_image/renewal/common/icon_check.svg"); background-size: 26px auto; }
+  .cnt_fee_info .package .info_box .box .package_list > li.selected:hover .icon { background-color: #d1e9ff; }
+  .cnt_fee_info .package .info_box .box .package_list > li .info { flex: 1 1 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+  .cnt_fee_info .package .info_box .box .package_list > li .info .subject { flex: 1 1 50%; text-align: left; }
+  .cnt_fee_info .package .info_box .box .package_list > li .info .subject .name { font-size: 18px; font-weight: 600; }
+  .cnt_fee_info .package .info_box .box .package_list > li.selected .info .subject .name { color: #175cd3; }
+  .cnt_fee_info .package .info_box .box .package_list > li .info .subject .sub { padding-top: 4px; color: #667085; font-size: 16px; line-height: 24px; }
+  .cnt_fee_info .package .info_box .box .package_list > li .info .prc { font-size: 18px; font-weight: 600; }
+  .cnt_fee_info .package .info_box .box .package_list > li .info .prc del { padding-right: 5px; color: #667085; font-size: 15px; font-weight: 400; }
+  .cnt_fee_info .package .info_box .box .package_list > li .info .prc .pw { display: flex; align-items: center; }   /* 상세 포함 가격 (기존 인라인 스타일 → 클래스) */
+  .cnt_fee_info .package .info_box .box .package_list > li .info .prc .pw > span:first-child { display: flex; flex-direction: column; }
+  .cnt_fee_info .package .info_box .box .package_list > li .info .prc .pw del { line-height: 1; }
+  .cnt_fee_info .package .info_box .box .package_list > li .info .prc .gr { padding-right: 5px; color: #667085; font-size: 15px; font-weight: 400; line-height: 1; }
+  .cnt_fee_info .package .info_box .box .package_list > li .info .prc .in { padding-left: 5px; font-size: 18px; font-weight: 600; }
+  .cnt_fee_info .icon_inform { display: flex; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; }
+  .cnt_fee_info .icon_inform > p { flex: 1 1 0%; position: relative; padding: 0 20px 0 35px; font-size: 14px; line-height: 20px; }
+  .cnt_fee_info .icon_inform > p::after { display: block; position: absolute; top: -2px; left: 0; width: 24px; height: 24px; border-radius: 50%; background: center no-repeat; content: ""; }
+  .cnt_fee_info .icon_inform.warning { background: #fef3f2; }
+  .cnt_fee_info .icon_inform.warning > p::after { background-color: #fee4e2; background-image: url("https://wfile.wisa.co.kr/_image/renewal/common/icon_inform_warning.svg"); }
+  .cnt_fee_info .package .prc_box { position: sticky; top: 100px; z-index: 10; padding: 0 30px; border: 1px solid var(--gray-200); border-radius: 8px; background: #fff; }   /* patch-829: 테두리 Gray 200 */
+  .cnt_fee_info .package .prc_box .box .list { margin-bottom: 30px; }
+  .cnt_fee_info .package .prc_box .box .list > li + li { padding: 16px 0 6px; border-top: 1px solid #eaecf0; }
+  .cnt_fee_info .package .prc_box .box .list > li:last-child { padding: 16px 0 0; }
+  .cnt_fee_info .package .prc_box .box .list > li > dl { display: flex; align-items: center; padding-bottom: 10px; }
+  .cnt_fee_info .package .prc_box .box .list > li > dl > dt { flex: 1 1 50%; font-size: 16px; font-weight: 400; }
+  .cnt_fee_info .package .prc_box .box .list > li > dl > dt.total { color: #101828; font-weight: 600; }
+  .cnt_fee_info .package .prc_box .box .list > li > dl > dt.total span { color: #667085; font-size: 14px; font-weight: 400; }
+  .cnt_fee_info .package .prc_box .box .list > li > dl > dd { flex: 1 1 50%; text-align: right; }
+  .cnt_fee_info .package .prc_box .box .list > li > dl > dd * { font-size: 18px; font-weight: 600; }
+  .cnt_fee_info .package .prc_box .box .list > li > dl > dd.total * { color: #1570ef; font-size: 20px; font-weight: 700; }
+  .cnt_fee_info .package .prc_box .box .list > li > dl > dd p.per_discount * { color: #b42318; font-size: 16px; font-weight: 400; }
+  .cnt_fee_info .package .prc_box .box .list > li.item > dl > dt span { overflow: hidden; color: #667085; font-size: inherit; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+  .cnt_fee_info .package .prc_box .box .list > li.item > dl > dd * { color: #667085; font-size: 16px; font-weight: 400; }
+  .cnt_fee_info .box_btn { display: block; margin-top: 30px; text-align: center; }
+  .cnt_fee_info .box_btn > * { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; margin: 0; padding: 5px 18px; border: 1px solid #1d2939; border-radius: 8px; outline: none; background: #1d2939; color: #fff !important; font: 600 16px Pretendard, sans-serif; cursor: pointer; appearance: none; transition: .2s; }
+  .cnt_fee_info .box_btn > :focus-visible, .cnt_fee_info .box_btn:hover > * { border-color: #000; background: #000; box-shadow: 0 0 10px 0 rgba(16, 24, 40, .15); }
+  @media (max-width: 1023px) { .cnt_fee_info .package { grid-template-columns: 1fr 360px; } }
   @media (max-width: 767px) {
-    .ck-grp { padding: 24px 20px 4px; }
-    .ck-grp legend { font-size: 18px; line-height: 26px; }
-    .ck-row { flex-wrap: wrap; row-gap: 4px; padding: 16px 0; }
-    .ck-row > .ck-pr { width: calc(100% - 32px); margin-left: 32px; }   /* 모바일: 가격을 이름 아래 줄로 (체크 칸 20 + 사이 12 만큼 들여 이름과 정렬) */
-    .ck-row b, .ck-pr b { font-size: 15px; line-height: 22px; }
-    .ck-row small, .ck-pr s { font-size: 13px; }
-    .ck-sum { padding: 24px 20px; }
+    #pk-custom, #pk-detail { padding-bottom: 60px !important; }
+    .cnt_fee_info .package { grid-template-columns: repeat(1, 1fr); }
+    .cnt_fee_info .package .box { padding: 20px 0; }
+    .cnt_fee_info .package .info_box { min-height: 0; padding: 0 20px; }
+    .cnt_fee_info .package .info_box .box .package_list > li .info { display: block; }
+    .cnt_fee_info .package .info_box .box .package_list > li .info .prc { padding-top: 10px; }
+    .cnt_fee_info .package .prc_box { top: auto; bottom: -1px; padding: 0 20px; }
+    .cnt_fee_info .package .prc_box .box > dt { display: none; }
+    .cnt_fee_info .package .prc_box .box .list > li.item { display: none; }
+    .cnt_fee_info .package .prc_box .box .list > li.item + li { padding-top: 0; border-top: 0; }
   }
   /* @endregion pk-custom */
+
+  /* @region pk-spec (patch-808) : 제공 서비스 표 = comparison.html cmp-table 규격 복사 (값 칸 3개) — 상세 기능 비교 — patch-416 기존 홈페이지 표(.rn-cp-table · 2026-11-12 실측) 규격 그대로 · 바탕만 흰색이라 바깥 테두리 Gray 200
+     PC: 항목 칸 280 · 머리줄 26/600 + 15 Gray 600 가운데 · 묶음 줄 16/600 #f8f9fc · 항목 15/500 Gray 500 · 값 16/500 + 설명 13 Gray 500 · 지원 체크 / 미지원 대시 가운데
+     태블릿: 항목 칸 150 · 머리줄 22 16 · 값 16 20 / 모바일: 묶음마다 카드 · 항목 이름 #f8f9fc 띠 · 두 값 나란히(사이 Gray 300) · 머리줄 고정 */
+  .cpt { border: 1px solid var(--gray-200); border-radius: 16px; background: var(--white); overflow: clip; }   /* clip = 둥근 모서리 + 머리줄 sticky */
+  .cpt table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; background: var(--white); }
+  .cpt col.lb { width: 280px; }
+  .cpt th, .cpt td { height: auto; white-space: normal; border-top: 1px solid var(--gray-100); text-align: left; vertical-align: middle; word-break: keep-all; color: var(--gray-900); }
+  .cpt :is(th, td) + :is(th, td) { border-left: 1px solid var(--gray-100); }
+  .cpt thead :is(th, td) { position: sticky; top: var(--ct-top, 62px); z-index: 2; border-top: 0; background: var(--white); box-shadow: inset 0 -1px var(--gray-200); }   /* patch-454: 머리줄 아래 선 Gray 200 = 핵심 차이 */
+  .cpt thead th { padding: 26px 30px; text-align: center; font-weight: 400; }
+  .cpt thead strong { display: block; color: var(--gray-900); font-size: 24px; font-weight: 700; line-height: 32px; }   /* patch-454: 핵심 차이 머리줄 제품명과 같음 (24/700) */
+  .cpt thead strong:has(svg) { display: flex; align-items: center; justify-content: center; gap: 10px; }   /* patch-475: 이름 왼쪽 아이콘 = 핵심 차이 머리줄 · 방식 카드와 같음 (30 · 선 1.6 · Gray 900) */
+  .cpt thead strong svg { flex: none; width: 30px; height: 30px; }
+  .cpt thead span { display: block; margin-top: 8px; color: var(--gray-600); font-size: 15px; line-height: 24px; }
+  .cpt tr.g th { padding: 14px 20px; background: #f8f9fc; color: var(--black); font-size: 16px; font-weight: 600; line-height: 22px; }   /* 기존 홈페이지 묶음 줄 색 */
+  .cpt tbody tr:not(.g) th { padding: 16px 20px; color: var(--gray-500); font-size: 15px; font-weight: 500; line-height: 18px; }
+  .cpt tbody td { padding: 16px 30px; }
+  .cpt tbody td strong { display: block; color: var(--gray-900); font-size: 16px; font-weight: 500; line-height: 19px; }
+  .cpt tbody td strong + span { display: block; margin-top: 6px; color: var(--gray-500); font-size: 13px; line-height: 20px; }
+  .cpt td.mark { text-align: center; }
+  .cpt td.mark svg { display: inline-block; width: 20px; height: 20px; vertical-align: middle; color: var(--gray-900); }
+  .cpt td.mark .dash { display: inline-block; width: 14px; height: 2px; border-radius: 1px; background: var(--gray-300); vertical-align: middle; }
+  .cp-fee { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }   /* patch-417: 기존 .rn-cp-fee 그대로 (가격 · 취소선 · 뱃지 한 줄, 좁으면 뱃지 아래로) */
+  .cpt td.fee .cp-fee strong { display: block; }
+  .cpt s { color: var(--gray-500); font-size: 14px; font-weight: 400; }
+  @media (min-width: 768px) and (hover: hover) { .cpt tbody tr:not(.g) > * { transition: background-color .2s; } .cpt tbody tr:not(.g):hover > * { background: #f5faff; } }   /* patch-452: 마우스 오버 시 줄 바탕 = 핵심 차이 켜진 줄(.cd-row.on)과 같은 Primary 25 */
+  .cp-ev { display: block; padding: 0 8px; border-radius: 6px; background: #fffaeb; color: #b54708; font-size: 12px; font-style: normal; font-weight: 500; line-height: 18px; white-space: nowrap; }   /* patch-417: 기존 홈페이지 그대로 = 팔레트 Warning 25 / 700 */
+  .ct-note { margin: 20px 0 0; font-size: 15px; line-height: 22px; color: var(--gray-500); }
+  .ct-note a { font-weight: 600; color: var(--gray-900); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--gray-300); }
+  .ct-note a:hover { text-decoration-color: currentColor; }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .cpt col.lb { width: 150px; }
+    .cpt thead th { padding: 22px 16px; }
+    .cpt tbody td { padding: 16px 20px; }
+  }
+  @media (max-width: 767px) {
+    .cpt { border: 0; border-radius: 0; background: none; overflow: visible; }
+    .cpt table, .cpt thead, .cpt tbody { display: block; background: none; }
+    .cpt colgroup { display: none; }
+    .cpt thead { position: sticky; top: var(--ct-top, 37px); z-index: 2; border: 1px solid var(--gray-200); border-radius: 16px 16px 0 0; background: var(--white); }
+    .cpt thead.is-stuck { border-radius: 0 0 16px 16px; box-shadow: 0 2px 8px rgba(16, 24, 40, .08); }   /* 화면 위에 붙었을 때 (스크립트 cmp-table-stuck) */
+    .cpt thead tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cpt thead td { display: none; }
+    .cpt thead th { position: static; display: block; padding: 14px 8px; background: none; box-shadow: none; }
+    .cpt thead th { padding: 16px 12px; }
+    .cpt thead th + th { border-left: 1px solid var(--gray-100); }
+    .cpt thead strong { font-size: 20px; line-height: 28px; }
+    .cpt thead strong:has(svg) { gap: 6px; } .cpt thead strong svg { width: 24px; height: 24px; }
+    .cpt thead span { margin-top: 2px; font-size: 13px; line-height: 18px; }
+    .cpt tbody tr.g, .cpt tbody tr.g th { display: block; }
+    .cpt tbody tr.g:first-child { display: none; }   /* 첫 묶음 이름은 머리줄 바로 아래라 생략 (기존 홈페이지 동일) */
+    .cpt tr.g th { padding: 28px 4px 12px; border: 0; background: none; font-size: 18px; font-weight: 700; line-height: 26px; }
+    .cpt tbody tr:not(.g) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: clip; border-inline: 1px solid var(--gray-200); background: var(--white); }
+    .cpt tbody tr.g + tr { border-top: 1px solid var(--gray-200); border-radius: 16px 16px 0 0; }
+    .cpt tbody tr.g:first-child + tr { border-top: 0; border-radius: 0; }
+    .cpt tbody tr:not(.g):has(+ tr.g), .cpt tbody tr:not(.g):last-child { border-bottom: 1px solid var(--gray-200); border-radius: 0 0 16px 16px; }
+    .cpt tbody tr:not(.g) :is(th, td) { border-top: 1px solid var(--gray-100); border-left: 0; }
+    .cpt tbody tr.g + tr th { border-top: 0; }
+    .cpt tbody tr:not(.g) th { grid-column: 1 / -1; padding: 10px 16px; background: #f8f9fc; color: var(--gray-900); font-size: 14px; font-weight: 700; line-height: 20px; text-align: center; }
+    .cpt tbody td { display: block; padding: 16px; }
+    .cpt tbody tr:not(.g) td + td { border-left: 1px solid var(--gray-100); }
+    .cpt tbody td strong { font-size: 15px; font-weight: 600; line-height: 22px; }
+    .cpt tbody td strong + span { margin-top: 4px; line-height: 18px; }
+    /* patch-454: 모바일 표 = 핵심 차이 모바일과 한 규격 — 항목 띠 #f8f9fc · 14/700 Gray 900 가운데 · 안쪽 선 모두 Gray 100 · 값 칸 여백 16 · 값 15/22 600 + 설명 13/18 · 머리줄 20/28 */
+    .ct-note { font-size: 13px; }
+    /* patch-450: 핵심 차이(모바일)와 같은 스크롤 활성화 — 화면 가운데에 가장 가까운 항목 .on · 항목 띠 Primary 50 / 700 + 항목 전체 Primary 600 라인 (모서리는 항목 모서리를 따라감 · 스크립트 cmp-table-scroll) */
+    .cpt tbody tr:not(.g) { position: relative; }
+    .cpt tbody tr:not(.g) th { transition: background-color .3s, color .3s; }
+    .cpt tbody tr:not(.g)::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 0 0 1.5px var(--primary-600); opacity: 0; transition: opacity .3s; pointer-events: none; }
+    .cpt tbody tr.on th { background: var(--primary-50); color: var(--primary-700); }
+    .cpt tbody tr.on::after { opacity: 1; }
+  }
+  /* 패키지 표 추가분: 항목 설명 · 머리줄 뱃지 · 3칸 */
+  .cpt tbody tr:not(.g) th { color: var(--gray-900); }   /* 항목 이름 = 블랙 (설명 .ds 만 회색) */
+  .cpt tbody tr:not(.g) th small { font-size: 13px; font-weight: 500; }
+  .cpt tbody tr:not(.g) th .ds { display: block; margin-top: 6px; color: var(--gray-500); font-size: 13px; font-weight: 400; line-height: 18px; }   /* patch-829: 설명 Gray 400 → Gray 500 (#667085) */
+  .cpt thead .pd-f { font-style: normal; }
+  .cpt col.lb { width: 440px; }   /* 항목 설명이 한 줄에 들어가게 (비교 표 280 → 440) */
+  @media (min-width: 768px) and (max-width: 1023px) { .cpt col.lb { width: 260px; } }
+  @media (min-width: 1024px) { #pk-spec { padding-top: 160px; padding-bottom: 0; } }   /* 콘텐츠 간격 = 공통 규칙 그대로: PC 섹션 위 160 · 아래 0 (FAQ 위 160) / 태블릿 · 모바일은 공통 .sec 100 · 80 (FAQ 위 0) */
+  @media (max-width: 767px) {
+    .cpt thead strong { font-size: 17px; line-height: 24px; }
+    .cpt thead .pd-f { display: none; }   /* 모바일 머리줄: 기본 · 실속 · 풀 */
+    .cpt tbody td { padding: 14px 8px; text-align: center; }
+    .cpt tbody tr:not(.g) th .ds { font-weight: 400; color: var(--gray-500); }
+  }
+  /* @endregion pk-spec */
+
+  /* @region pk-detail (patch-807) : 배치만 — 상세 위 패키지 탭 */
+  .pd-top { margin: 0 0 24px; }
+  @media (max-width: 767px) {
+    .pd-top { margin-bottom: 20px; }
+    .pd-sw .pd-f { display: none; }   /* 모바일: 기본 · 실속 · 풀 */
+  }
+  /* @endregion pk-detail */
+
+  /* @region pk-modal (patch-809) : 상세 모달 — 딤 = 상담 레이어(.consult-layer)와 같은 검정 30% */
+  #pk-detail.pk-modal { padding: 0 !important; }
+  .pk-modal { width: min(1240px, calc(100% - 100px)); max-width: none; height: calc(100dvh - 80px); max-height: none; margin: auto; padding: 0 !important; border: 0; border-radius: 16px; background: var(--white); overflow: hidden; }   /* patch-829: 바탕색 없앰 (흰 바탕) */
+  .pk-modal::backdrop { background: rgba(0, 0, 0, .3); }
+  .pk-modal[open] { display: flex; flex-direction: column; animation: pkIn .25s var(--ease-out, ease-out); }
+  @keyframes pkIn { from { opacity: 0; transform: translateY(16px); } }
+  .pk-modal > .cnt_fee_info { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .pk-modal .pd-top { flex: none; display: flex; align-items: center; gap: 24px; margin: 0; padding: 20px 30px; background: var(--white); box-shadow: inset 0 -1px 0 var(--gray-200); }
+  .pk-modal .pd-top h2 { margin: 0; color: var(--gray-900); font-size: 20px; font-weight: 700; line-height: 28px; }
+  .pk-modal .pd-top h2 { margin-right: auto; }
+  .pk-modal .pd-sw { margin-top: 30px; }   /* patch-829: 탭 = 선택 목록 박스(.info_box) 안 맨 위 · 아래 첫 묶음 위 여백 30 */
+  .pk-modal .pd-x { order: 3; display: grid; place-items: center; width: 40px; height: 40px; margin: 0 -8px 0 0; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--gray-500); cursor: pointer; }
+  .pk-modal .pd-x:hover { background: var(--gray-100); color: var(--gray-900); }
+  .pk-modal .pd-x:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--primary-100); }
+  .pk-modal .package { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 30px; grid-auto-rows: max-content; }   /* patch-829: 줄 높이 = 내용 (모달 높이에 맞춰 줄이 눌려 모바일 금액 고정이 중간에 끼던 것 바로잡음) */
+  .pk-modal .package .info_box { min-height: 0; }
+  .pk-modal .package .prc_box { top: 0; }
+  html:has(.pk-modal[open]) { overflow: hidden; }   /* 뒤 페이지 스크롤 잠금 */
+  @media (prefers-reduced-motion: reduce) { .pk-modal[open] { animation: none; } }
+  @media (max-width: 1023px) {
+    .pk-modal { width: calc(100% - 60px); height: calc(100dvh - 60px); }
+    .pk-modal .pd-sw .pd-f { display: none; }   /* 태블릿도 박스 폭이 좁아 기본 · 실속 · 풀 */
+  }
+  @media (max-width: 767px) {
+    .pk-modal { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 0; }
+    .pk-modal .pd-top { padding: 14px 20px 16px; }
+    .pk-modal .pd-top h2 { font-size: 18px; line-height: 26px; }
+    .pk-modal .package { padding: 20px 0 0; }
+    .pk-modal .package .info_box { margin-inline: 16px; }
+    .pk-modal .package .prc_box { top: auto; bottom: 0; border-radius: 0; border-width: 1px 0 0; }   /* patch-829: 모바일 모달 = 금액 · 장바구니 하단 고정 (위 PC 용 top:0 이 덮던 것 바로잡음) · 화면 아래 끝에 붙어 좌우 · 아래 테두리 · 모서리 없음 */
+    .pk-modal .pd-sw { margin-top: 20px; }
+  }
+  /* @endregion pk-modal */
 </style>
 <style>
   #geo-hero .tab-page .tp-short { display: none; }
@@ -259,7 +449,7 @@
       <p class="rv" style="--d:160ms">쇼핑몰 운영 첫걸음에 필요한 구성을 하나로 묶었습니다.<br class="pc-only"> 정가보다 최대 58% 낮은 가격으로 시작하세요.</p>
     </div>
     <div class="sh-text" data-pane="custom" hidden>
-      <h1>필요한 구성만 골라<br> 할인가로 시작하는<br class="mo-br"> <em class="gt" style="white-space:nowrap">맞춤 패키지</em></h1>
+      <h1><span class="ai-roll" aria-label="솔루션 · 디자인 · PG 결제 · 1:1 교육"><span class="ai-roll-in"><span><i class="pv-ki k0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 9.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></i>솔루션을</span><span><i class="pv-ki k1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></i>디자인을</span><span><i class="pv-ki k2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg></i>PG 결제를</span><span><i class="pv-ki k3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></svg></i>1:1 교육을</span></span></span><br class="mo-br"> 원하는 대로 골라<br> 할인가로 시작하는<br class="mo-br"> <em class="gt" style="white-space:nowrap">맞춤 패키지</em></h1>   <!-- [개발 전달] patch-829 맞춤 패키지 히어로 카피: [키워드]을/를 원하는 대로 골라 / 할인가로 시작하는 맞춤 패키지 (을 · 를은 키워드에 붙여 교체 · 모바일은 키워드 뒤 줄바꿈) · 창업 패키지와 같은 키워드 교체(2.4초 · 전환 0.6초) 솔루션 → 디자인 → PG 결제 → 1:1 교육 · 아이콘 · 색 = 창업 패키지와 같음 -->
       <p>솔루션부터 디자인 · 결제 · 교육 · 운영 서비스까지<br class="pc-only"> 원하는 항목만 담으면 할인 금액이 바로 계산됩니다.</p>
     </div>
   </div>
@@ -276,7 +466,7 @@
         <p class="pc-price"><strong>990,000</strong><span>원</span></p>
         <p class="pc-was"><span class="sr-only">정가 </span>1,948,100원</p>
         <span class="pc-note">958,100원 할인 (49%)</span>
-        <a class="btn pc-btn" href="https://www.wisa.co.kr/build/package/494">자세히 보기</a>
+        <a class="btn pc-btn" href="#basic">자세히 보기</a>
         <ul class="pc-checks"><li>솔루션</li><li>디자인 커스텀 / 유지보수</li><li>PG 가입 및 세팅</li><li>1:1 맞춤교육</li><li>운영 서비스 <b>일부</b></li></ul>
       </li>
       <li class="pc is-rec rv" data-rec="추천 상품" style="--d:100ms">
@@ -285,7 +475,7 @@
         <p class="pc-price"><strong>1,320,000</strong><span>원</span></p>
         <p class="pc-was"><span class="sr-only">정가 </span>3,126,100원</p>
         <span class="pc-note">1,806,100원 할인 (58%)</span>
-        <a class="btn btn-dark pc-btn" href="https://www.wisa.co.kr/build/package/495">자세히 보기</a>
+        <a class="btn btn-dark pc-btn" href="#value">자세히 보기</a>
         <ul class="pc-checks"><li>솔루션</li><li>디자인 커스텀 / 유지보수</li><li>PG 가입 및 세팅</li><li>1:1 맞춤교육 / <b>맞춤세팅</b></li><li>운영 서비스 <b>전체</b></li></ul>
       </li>
       <li class="pc rv" style="--d:200ms">
@@ -294,7 +484,7 @@
         <p class="pc-price"><strong>2,530,000</strong><span>원</span></p>
         <p class="pc-was"><span class="sr-only">정가 </span>4,556,100원</p>
         <span class="pc-note">2,026,100원 할인 (44%)</span>
-        <a class="btn pc-btn" href="https://www.wisa.co.kr/build/package/496">자세히 보기</a>
+        <a class="btn pc-btn" href="#full">자세히 보기</a>
         <ul class="pc-checks"><li>솔루션</li><li>디자인 커스텀 / 유지보수 / <b>쇼핑앱</b></li><li>PG 가입 및 세팅</li><li>1:1 맞춤교육 / <b>맞춤세팅</b></li><li>운영 서비스 <b>전체</b></li></ul>
       </li>
     </ul>
@@ -303,63 +493,116 @@
 </section>
 <!-- @endregion -->
 
-<!-- @region pk-custom : 맞춤 패키지 (항목 선택 + 선택 내역 · 금액 자동 계산) -->
-<section class="sec" id="pk-custom" data-pane="custom" hidden>
+<!-- @region pk-spec (patch-808) : 제공 서비스 표 — 솔루션 비교 상세 기능 표(.cpt) 규격 · 내용 = 현재 홈페이지 -->
+<section class="sec" id="pk-spec" data-pane="start">
   <div class="container">
-    <div class="ck">   <!-- [개발 전달] patch-795 구성 · 가격 = 기존 맞춤 패키지 그대로 · 선택 요소 = 공통 form.css (.w-radio 솔루션 1개 · .w-check 나머지) · 선택 내역 PC sticky(위 100) · 태블릿 · 모바일은 목록 아래 -->
-      <div class="ck-groups">
-      <fieldset class="ck-grp">
-        <legend>솔루션<small>1개 선택</small></legend>
-        <label class="w-radio ck-row"><input type="radio" name="ck-sol" checked data-nm="클라우드버전 Standard 요금제" data-was="0" data-pr="0"><span><b>클라우드버전 Standard 요금제</b></span><span class="ck-pr"><b class="free">무료</b></span></label>
-        <label class="w-radio ck-row"><input type="radio" name="ck-sol" data-nm="클라우드버전 Pro 요금제 1년" data-was="396000" data-pr="330000"><span><b>클라우드버전 Pro 요금제 1년</b></span><span class="ck-pr"><s><span class="sr-only">정가 </span>396,000원</s><b>330,000원</b></span></label>
-        <label class="w-radio ck-row"><input type="radio" name="ck-sol" data-nm="클라우드버전 Hybrid 요금제 1년" data-was="660000" data-pr="660000"><span><b>클라우드버전 Hybrid 요금제 1년</b></span><span class="ck-pr"><b>660,000원</b></span></label>
-      </fieldset>
-      <fieldset class="ck-grp">
-        <legend>쇼핑몰 구축</legend>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="반응형 쇼핑몰 스킨" data-was="990000" data-pr="660000"><span><b>반응형 쇼핑몰 스킨</b><small>브랜드를 위한 반응형 온라인 스토어 템플릿</small></span><span class="ck-pr"><s><span class="sr-only">정가 </span>990,000원</s><b>660,000원</b></span></label>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="PC 쇼핑몰 스킨" data-was="660000" data-pr="440000"><span><b>PC 쇼핑몰 스킨</b><small>브랜드를 위한 PC 전용 온라인 스토어 템플릿</small></span><span class="ck-pr"><s><span class="sr-only">정가 </span>660,000원</s><b>440,000원</b></span></label>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="MOBILE 쇼핑몰 스킨" data-was="330000" data-pr="220000"><span><b>MOBILE 쇼핑몰 스킨</b><small>브랜드를 위한 모바일 전용 온라인 스토어 템플릿</small></span><span class="ck-pr"><s><span class="sr-only">정가 </span>330,000원</s><b>220,000원</b></span></label>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="유지보수" data-was="330000" data-pr="220000"><span><b>유지보수</b><small>쇼핑몰 구축 후 전문가의 꼼꼼한 유지 및 보수 관리 (3개월)</small></span><span class="ck-pr"><s><span class="sr-only">정가 </span>330,000원</s><b>220,000원</b></span></label>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="쇼핑앱" data-was="990000" data-pr="990000"><span><b>쇼핑앱</b><small>앱 구축부터 배포까지 원스톱 제작 서비스</small></span><span class="ck-pr"><b>990,000원</b></span></label>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="앱스토어 디자인" data-was="330000" data-pr="330000"><span><b>앱스토어 디자인</b><small>스토어에 노출되는 쇼핑앱 소개 콘텐츠 템플릿</small></span><span class="ck-pr"><b>330,000원</b></span></label>
-      </fieldset>
-      <fieldset class="ck-grp">
-        <legend>결제 · PG</legend>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="국내 통합결제" data-was="440000" data-pr="0"><span><b>국내 통합결제</b><small>PG 및 간편결제 통합 신청 (가입비 · 연동비 각 22만 원)</small></span><span class="ck-pr"><s><span class="sr-only">정가 </span>440,000원</s><b class="free">무료</b></span></label>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="해외 통합결제 (스마트윙 전용)" data-was="440000" data-pr="0"><span><b>해외 통합결제 (스마트윙 전용)</b><small>전 세계 결제가 가능한 해외결제 통합 신청</small></span><span class="ck-pr"><s><span class="sr-only">정가 </span>440,000원</s><b class="free">무료</b></span></label>
-      </fieldset>
-      <fieldset class="ck-grp">
-        <legend>1:1 맞춤교육</legend>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="관리자 교육" data-was="0" data-pr="0"><span><b>관리자 교육</b><small>초보 사장님을 위한 쇼핑몰 관리자 교육</small></span><span class="ck-pr"><b class="free">무료</b></span></label>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="마케팅 컨설팅" data-was="0" data-pr="0"><span><b>마케팅 컨설팅</b><small>마케팅 플랫폼 세팅 안내 및 방향 제안</small></span><span class="ck-pr"><b class="free">무료</b></span></label>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="디자인 교육" data-was="330000" data-pr="220000"><span><b>디자인 교육</b><small>쇼핑몰 디자인 편집 및 유지관리 방법 교육</small></span><span class="ck-pr"><s><span class="sr-only">정가 </span>330,000원</s><b>220,000원</b></span></label>
-      </fieldset>
-      <fieldset class="ck-grp">
-        <legend>1:1 맞춤세팅</legend>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="관리자 세팅" data-was="330000" data-pr="220000"><span><b>관리자 세팅</b><small>전담 매니저와 함께하는 셋업 서비스</small></span><span class="ck-pr"><s><span class="sr-only">정가 </span>330,000원</s><b>220,000원</b></span></label>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="마케팅 세팅" data-was="220000" data-pr="110000"><span><b>마케팅 세팅</b><small>네이버 검색최적화(SEO) 및 광고 스크립트 설치</small></span><span class="ck-pr"><s><span class="sr-only">정가 </span>220,000원</s><b>110,000원</b></span></label>
-      </fieldset>
-      <fieldset class="ck-grp">
-        <legend>운영 서비스</legend>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="도메인" data-was="22000" data-pr="22000"><span><b>도메인</b><small>세상에 단 하나뿐인 나만의 도메인 주소 (1년)</small></span><span class="ck-pr"><b>22,000원</b></span></label>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="도메인 등록 대행" data-was="22000" data-pr="0"><span><b>도메인 등록 대행</b><small>대행 서비스로 적용 완료까지 일사천리</small></span><span class="ck-pr"><s><span class="sr-only">정가 </span>22,000원</s><b class="free">무료</b></span></label>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="대량메일" data-was="1100" data-pr="0"><span><b>대량메일</b><small>이메일 대량 발송 서비스 1천 건 제공</small></span><span class="ck-pr"><s><span class="sr-only">정가 </span>1,100원</s><b class="free">무료</b></span></label>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="보안서버" data-was="143000" data-pr="143000"><span><b>보안서버</b><small>법정 의무 설치 필수! 쇼핑몰 정보 보안을 위한 SSL (1년)</small></span><span class="ck-pr"><b>143,000원</b></span></label>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="메시지" data-was="100000" data-pr="100000"><span><b>메시지</b><small>고객 SMS 및 카카오 알림톡 발송 서비스 (10만 포인트)</small></span><span class="ck-pr"><b>100,000원</b></span></label>
-        <label class="w-check ck-row"><input type="checkbox" data-nm="자동입금확인" data-was="198000" data-pr="110000"><span><b>자동입금확인</b><small>무통장 결제 시 입금 정보와 주문서 자동 매치 시스템</small></span><span class="ck-pr"><s><span class="sr-only">정가 </span>198,000원</s><b>110,000원</b></span></label>
-      </fieldset>
+    <div class="sub-title rv"><h2>제공 서비스</h2><p>패키지별로 제공되는 상세 내용을 확인하세요.</p></div>
+    <div class="cpt rv" style="--d:100ms">
+      <table><colgroup><col class="lb"><col><col><col></colgroup>
+        <thead><tr><td></td><th scope="col"><strong>기본<i class="pd-f"> 패키지</i></strong><span>990,000원</span></th><th scope="col"><strong>실속<i class="pd-f"> 패키지</i></strong><span>1,320,000원</span></th><th scope="col"><strong>풀<i class="pd-f"> 패키지</i></strong><span>2,530,000원</span></th></tr></thead>
+        <tbody>
+          <tr class="g"><th colspan="4" scope="colgroup">솔루션</th></tr>
+          <tr><th scope="row">클라우드버전 <small>(Standard)</small><span class="ds">부스터 Cloud Standard 요금제</span></th><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr class="g"><th colspan="4" scope="colgroup">쇼핑몰 구축</th></tr>
+          <tr><th scope="row">반응형 / PC / MO<span class="ds">반응형 또는 PC와 모바일 스킨 디자인 커스텀 서비스 제공 (66만 원 상당)</span></th><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr><th scope="row">유지보수 <small>(3개월)</small><span class="ds">쇼핑몰 오픈 후 3개월 동안 유지보수 서비스 제공 (22만 원 상당)</span></th><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr><th scope="row">쇼핑앱<span class="ds">쇼핑몰 앱 제작 및 앱스토어 등록 프로세스 포함 (99만 원 상당)</span></th><td class="mark"><i class="dash" aria-hidden="true"></i><span class="sr-only">미포함</span></td><td class="mark"><i class="dash" aria-hidden="true"></i><span class="sr-only">미포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr><th scope="row">앱스토어 디자인<span class="ds">구글 플레이스토어 · 애플 앱스토어 앱 등록 시 필요한 디자인 템플릿 제공 (44만 원 상당)</span></th><td class="mark"><i class="dash" aria-hidden="true"></i><span class="sr-only">미포함</span></td><td class="mark"><i class="dash" aria-hidden="true"></i><span class="sr-only">미포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr class="g"><th colspan="4" scope="colgroup">국내 통합결제</th></tr>
+          <tr><th scope="row">가입비<span class="ds">국내 결제 PG 및 간편결제 가입 비용 포함</span></th><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr><th scope="row">세팅비<span class="ds">PG 및 간편결제 가입 완료 후 연동 작업 비용 포함</span></th><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr class="g"><th colspan="4" scope="colgroup">1:1 맞춤교육</th></tr>
+          <tr><th scope="row">관리자 교육<span class="ds">부스터 솔루션 메뉴별 상세 안내 및 세팅 교육 제공</span></th><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr><th scope="row">디자인 교육<span class="ds">쇼핑몰 스킨 · 배너 · HTML 편집 및 향후 유지보수 방법 교육 제공</span></th><td class="mark"><i class="dash" aria-hidden="true"></i><span class="sr-only">미포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr><th scope="row">마케팅 컨설팅<span class="ds">자사 브랜드 분석 및 매출 상승에 꼭 필요한 온라인 마케팅 교육 제공</span></th><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr class="g"><th colspan="4" scope="colgroup">1:1 맞춤세팅</th></tr>
+          <tr><th scope="row">관리자 세팅<span class="ds">기본 설정부터 상품 · 주문 · 배송 · 회원 · 마케팅까지 초기 세팅을 담당자가 옆에서 도와드립니다 (오프라인 · 4~8시간)</span></th><td class="mark"><i class="dash" aria-hidden="true"></i><span class="sr-only">미포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr><th scope="row">마케팅 세팅<span class="ds">포털 검색엔진 최적화(SEO) 등 마케팅에 필요한 기능 세팅을 집중적으로 도와드립니다</span></th><td class="mark"><i class="dash" aria-hidden="true"></i><span class="sr-only">미포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr class="g"><th colspan="4" scope="colgroup">운영 서비스</th></tr>
+          <tr><th scope="row">도메인 <small>(1개 / 1년)</small><span class="ds">쇼핑몰 주소인 도메인 1개의 1년 이용료 포함</span></th><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr><th scope="row">도메인 등록 대행<span class="ds">도메인 등록 절차가 어려운 경우 대행 서비스 제공</span></th><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr><th scope="row">대량메일 <small>(1천 건)</small><span class="ds">이메일 대량 발송 서비스 1,000건 무료 제공</span></th><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr><th scope="row">보안서버 <small>(1년)</small><span class="ds">설치 필수! 쇼핑몰 보안 인증 SECTIGO PositiveSSL 멀티도메인 1년 이용 제공</span></th><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr><th scope="row">메시지 <small>(10만 포인트)</small><span class="ds">고객 SMS 및 카카오 알림톡 발송 서비스 10만 포인트 지원</span></th><td class="mark"><i class="dash" aria-hidden="true"></i><span class="sr-only">미포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+          <tr><th scope="row">자동입금확인 <small>(계좌 5개 / 360일)</small><span class="ds">무통장 결제 시 입금 정보와 주문서 자동 매치 서비스 360일 제공</span></th><td class="mark"><i class="dash" aria-hidden="true"></i><span class="sr-only">미포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td><td class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">포함</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<!-- @endregion -->
+
+<!-- @region faq (patch-808) : 자주 묻는 질문 — 공통 .faq · 내용 = 현재 홈페이지 -->
+<section class="sec sec-tight" id="geo-faq" data-pane="start">
+  <div class="container">
+    <div class="sub-title center rv"><h2>창업 패키지,<br class="mo-br"> 이것이 궁금해요</h2></div>
+    <div class="faq rv">
+      <details open><summary>창업 패키지란 무엇인가요?</summary><p>창업 패키지는 쇼핑몰을 처음 시작하는 분들을 위해 쇼핑몰 구축에 필요한 필수 상품을 하나의 패키지로 묶어 제공하는 상품입니다. 개별 상품을 따로 구매하는 것보다 편리하게 주요 상품을 한 번에 구입할 수 있고, 할인 혜택으로 비용도 절감할 수 있습니다.</p></details>
+      <details><summary>어떤 패키지를 선택해야 할까요?</summary><p>· 기본 패키지: 쇼핑몰 운영 경험이 있고, 필요한 상품을 직접 골라 구성할 수 있는 분께 추천합니다.<br>· 실속 패키지: 쇼핑몰 창업에 필요한 주요 상품이 모두 포함된, 가장 많이 판매되는 위사의 대표 패키지입니다.<br>· 풀 패키지: 실속 패키지에 앱(APP)이 추가로 필요한 분께 추천하며, 앱스토어 템플릿 디자인도 포함되어 있습니다.</p></details>
+      <details><summary>창업 패키지 신청 후 어떻게 진행되나요?</summary><p>창업 패키지를 구매하시면 담당 매니저가 구매 내역을 확인한 뒤 연락드립니다. 이후 쇼핑몰 구축에 필요한 기본 정보 요청서를 보내드리며, 요청서를 작성해 주시면 프로젝트 팀이 배정되어 쇼핑몰 구축이 시작됩니다.</p></details>
+      <details><summary>패키지 구매 후 추가 비용이 있을까요?</summary><p>창업 패키지에는 쇼핑몰 제작에 필요한 기본 상품이 모두 포함되어 있어 추가 비용 없이 이용할 수 있습니다. 단, 도메인과 SSL 보안서버는 1년 단위로 갱신이 필요하며, 대량메일과 문자 서비스는 필요할 때 별도로 충전해 사용할 수 있습니다.</p></details>
+      <details><summary>디자인 스킨을 수정해서 사용할 수 있을까요?</summary><p>카테고리 수정이나 간단한 디자인 변경은 창업 패키지에 포함된 유지보수로 처리할 수 있습니다. 선택하신 디자인 스킨을 원하는 방향으로 일부 수정하는 세미 디자인 작업도 제공하고 있으니, 수정이 필요한 부분과 방향을 담당 매니저와 편하게 상의해 주세요.</p></details>
+      <details><summary>앱(APP)이 꼭 필요할까요?</summary><p>구매 주기가 짧거나 상품 업데이트가 잦은 쇼핑몰, 고객이 꾸준히 방문하는 쇼핑몰이라면 앱이 유용합니다. 푸시 알림으로 고객에게 빠르게 소식을 전할 수 있고, B2B몰을 운영한다면 요즘 앱은 필수 항목입니다.</p></details>
+      <details><summary>맞춤 패키지란 무엇인가요?</summary><p>맞춤 패키지는 위사 솔루션을 경험한 고객이 필요한 상품을 직접 골라 구매할 수 있는 상품입니다. 위사의 모든 서비스 상품을 자유롭게 선택할 수 있으며, 맞춤 제작을 진행하는 경우 담당 매니저와 함께 운영 방향에 맞춰 구성해 주세요.</p></details>
+    </div>
+  </div>
+</section>
+<!-- @endregion -->
+
+<!-- @region pk-detail (patch-807) : 창업 패키지 상세 — 묶음 · 항목 줄은 스크립트 PK_ITEMS 에서 만듦 (기존 홈페이지 마크업 .info_box · .prc_box 그대로) -->
+<dialog class="pk-modal" id="pk-detail" aria-labelledby="pdTitle">
+  <div class="cnt_fee_info">
+    <div class="pd-top">
+      <h2 id="pdTitle">기본 패키지</h2>   <!-- patch-829: 제목 = 선택한 패키지 이름 (탭 바꾸면 같이 바뀜) -->
+      <button type="button" class="pd-x" id="pdClose" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="package">
+      <div class="info_box">
+        <div class="w-tab full pd-sw" role="group" aria-label="패키지 선택" id="pdSw"><button type="button" data-go="basic" aria-pressed="true">기본<span class="pd-f">&nbsp;패키지</span></button><button type="button" data-go="value" aria-pressed="false">실속<span class="pd-f">&nbsp;패키지</span></button><button type="button" data-go="full" aria-pressed="false">풀<span class="pd-f">&nbsp;패키지</span></button></div>   <!-- patch-829: 패키지 탭 = 왼쪽 선택 목록 박스 안 맨 위 -->
+        <div id="pdBody"></div>
       </div>
-      <aside class="ck-sum" aria-label="선택 내역">
-        <h3>선택 내역 <span class="w-badge sm gray" id="ckCount">0개</span></h3>
-        <ul class="ck-list" id="ckList"><li class="empty">선택한 항목이 없습니다</li></ul>
-        <dl class="ck-dl">
-          <div><dt>선택 금액</dt><dd id="ckWas">0원</dd></div>
-          <div class="off"><dt>할인 금액</dt><dd id="ckOff">-0원 (0%)</dd></div>
+      <div class="prc_box">
+        <dl class="box total">
+          <dt>선택 내역</dt>
+          <dd>
+            <ul class="list">
+              <li class="item" id="pdItems"></li>
+              <li>
+                <dl><dt>선택 금액</dt><dd><p class="won"><strong id="pdSub">0</strong></p></dd></dl>
+                <dl><dt>할인 금액</dt><dd><p class="per_discount"><strong class="won" id="pdOff">-0</strong> <span id="pdPer">(0%)</span></p></dd></dl>
+                <dl><dt class="total">총 결제 금액 <span>(VAT 포함)</span></dt><dd class="total"><p class="won"><strong id="pdTotal">0</strong></p></dd></dl>
+              </li>
+            </ul>
+            <div class="box_btn"><button type="button" class="pk-cart">장바구니</button></div>
+          </dd>
         </dl>
-        <p class="ck-total">총 결제 금액 (VAT 포함)<b id="ckTotal">0<span>원</span></b></p>
-        <a class="btn btn-dark" href="#cta">이 구성으로 상담 신청</a>
-        <p class="ck-hint">선택한 구성을 바탕으로 컨설턴트가 최적의 할인 패키지를 안내해 드립니다.</p>
-      </aside>
+      </div>
+    </div>
+  </div>
+</dialog>
+<!-- @endregion -->
+
+<!-- @region pk-custom (patch-807) : 맞춤 패키지 — 기존 홈페이지 /build/package/473 마크업 그대로 (항목은 스크립트 PK_ITEMS 에서 만듦) -->
+<section class="sec" id="pk-custom" data-pane="custom" hidden>
+  <div class="container cnt_fee_info">
+    <div class="package">
+      <div class="info_box" id="ckBody"></div>
+      <div class="prc_box">
+        <dl class="box total">
+          <dt>선택 내역</dt>
+          <dd>
+            <ul class="list">
+              <li class="item" id="ckItems"></li>
+              <li>
+                <dl><dt>선택 금액</dt><dd><p class="won"><strong id="ckSub">0</strong></p></dd></dl>
+                <dl><dt>할인 금액</dt><dd><p class="per_discount"><strong class="won" id="ckOff">-0</strong> <span id="ckPer">(0%)</span></p></dd></dl>
+                <dl><dt class="total">총 결제 금액 <span>(VAT 포함)</span></dt><dd class="total"><p class="won"><strong id="ckTotal">0</strong></p></dd></dl>
+              </li>
+            </ul>
+            <div class="box_btn"><button type="button" class="pk-cart">장바구니</button></div>
+          </dd>
+        </dl>
+      </div>
     </div>
   </div>
 </section>
@@ -441,7 +684,7 @@
 
 <!-- 시안 히스토리 (검토용): 버전을 추가하려면 아래 data-items 배열에 한 줄 추가 -->
 <div class="vh" id="vh" data-items='[
-  {"date":"2026.12.01","name":"창업 패키지 · 수정시안(PC/TB/MO)","url":"package.html","current":true}
+  {"date":"2026.12.02","name":"창업 패키지 · 작업 중 시안(PC/TB/MO)","url":"package.html","current":true}
 ]'>
   <div class="vh-pn" role="dialog" aria-label="시안 히스토리"><b>시안 히스토리</b><p>창업 · 맞춤 패키지 시안입니다.</p><ol class="vh-list"></ol></div>
   <button type="button" class="vh-btn" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>시안 히스토리<em></em></button>
@@ -553,8 +796,8 @@
   /* @region geo-hero-ai
      히어로 — 제목 속 AI 이름 롤링(2.4초) · 뷰티 답변 첫 진입 시 1회 타이핑
   */
-  const roll = document.querySelector('.ai-roll');
-  if (roll) {
+  /* patch-829: 창업 · 맞춤 패키지 히어로 둘 다 롤링 — 숨김 탭은 폭이 0 이라 탭 전환(resize) 때 폭 다시 맞춤 */
+  document.querySelectorAll('.ai-roll').forEach(roll => {
     // 항상 아래에서 위로 올라오도록: 첫 항목 복제본을 끝에 붙이고, 복제본까지 올라간 뒤 순간 처음으로 되돌림
     const inn = roll.querySelector('.ai-roll-in'), n = inn.children.length;
     const clone = inn.children[0].cloneNode(true); clone.setAttribute('aria-hidden', 'true'); inn.appendChild(clone);
@@ -565,7 +808,8 @@
       ri += 1; fit();
       if (ri === n) setTimeout(() => { inn.style.transition = 'none'; ri = 0; fit(); void inn.offsetHeight; inn.style.transition = ''; }, 650);
     }, 2400);
-  }
+    addEventListener('resize', fit);
+  });
   // 시장 변화 그래프: 화면에 들어오면 선이 왼쪽에서 오른쪽으로 그려지고 교차 시점이 나타남 (1회)
   const mkChart = document.querySelector('.mk-chart');
   if (mkChart && !reduced && 'IntersectionObserver' in window) {
@@ -805,8 +1049,11 @@
   (() => {
     const nav = document.querySelector("#geo-hero .tab-page");
     const show = () => {
-      const k = location.hash === "#custom" ? "custom" : "start";
+      const h = location.hash.slice(1), dk = ["basic", "value", "full"].includes(h) ? h : "";   /* patch-809 상세 = 모달 (뒤는 카드 목록) */
+      const k = h === "custom" ? "custom" : "start";
       document.querySelectorAll("[data-pane]").forEach(p => { p.hidden = p.dataset.pane !== k; });
+      const m = document.getElementById("pk-detail");
+      if (dk && window.pdRender) { window.pdRender(dk); if (!m.open) m.showModal(); } else if (m.open) m.close();
       nav.querySelectorAll("a").forEach(a => {
         const on = a.dataset.go === k, dot = nav.querySelector("a > i");
         a.classList.toggle("on", on); if (on) { a.setAttribute("aria-current", "page"); if (dot && dot.parentNode !== a) a.prepend(dot); } else a.removeAttribute("aria-current");
@@ -814,28 +1061,146 @@
       dispatchEvent(new Event("resize"));   /* 알약 위치 다시 맞춤 */
       document.querySelectorAll('[data-pane="' + k + '"] .rv').forEach(e => e.classList.add("in"));
     };
-    addEventListener("hashchange", () => { show(); const t = document.getElementById("geo-hero"); if (t && scrollY > t.offsetHeight) scrollTo({ top: 0, behavior: "smooth" }); });
-    show();
+    let fromList = false;   /* 카드에서 연 모달이면 닫기 = 브라우저 뒤로 */
+    addEventListener("hashchange", e => { const was = new URL(e.oldURL).hash.slice(1); if (["basic", "value", "full"].includes(location.hash.slice(1))) { fromList = ["", "start"].includes(was) || fromList; show(); return; } fromList = false; show(); const t = document.getElementById("geo-hero"); if (t && scrollY > t.offsetHeight) scrollTo({ top: 0, behavior: "smooth" }); });
+    window.pkShow = show;
+    const m = document.getElementById("pk-detail");
+    const closeM = () => { if (fromList) history.back(); else { history.replaceState(null, "", "#start"); show(); } };
+    document.getElementById("pdClose").addEventListener("click", closeM);
+    m.addEventListener("cancel", e => { e.preventDefault(); closeM(); });   /* Esc */
+    m.addEventListener("click", e => { if (e.target === m) closeM(); });   /* 바깥 딤 */
   })();
   /* @endregion pk-pane */
 
-  /* @region pk-calc (patch-795): 맞춤 패키지 금액 계산 — 정가 합계 · 할인(정가 − 판매가) · 총 결제 금액 */
+  /* @region pk-calc (patch-807): 맞춤 패키지 · 상세 — 기존 홈페이지 동작 그대로
+     맞춤: 항목 누르면 selected 토글 · 솔루션은 하나만(고르면 나머지 disabled) · 선택 금액 = 정가 합 · 할인 = 정가 − 판매가 · 총 결제 금액
+     상세: 포함 = selected disabled · 미포함 = disabled · 쇼핑몰 스킨 = required (반응형 하나 또는 PC + MOBILE 둘) · 금액 = 패키지 금액 */
   (() => {
-    const ins = [...document.querySelectorAll("#pk-custom .ck-row input")], won = v => v.toLocaleString("ko-KR") + "원";
-    const $ = id => document.getElementById(id);
-    const calc = () => {
-      const on = ins.filter(i => i.checked);
-      let was = 0, pr = 0;
-      $("ckList").innerHTML = on.length ? on.map(i => { was += +i.dataset.was; pr += +i.dataset.pr; return "<li><span>" + i.dataset.nm + "</span><span>" + (+i.dataset.pr ? won(+i.dataset.pr) : "무료") + "</span></li>"; }).join("") : '<li class="empty">선택한 항목이 없습니다</li>';
-      const off = was - pr;
-      $("ckCount").textContent = on.length + "개";
-      $("ckWas").textContent = won(was);
-      $("ckOff").textContent = "-" + won(off) + " (" + (was ? Math.round(off / was * 100) : 0) + "%)";
-      $("ckTotal").firstChild.nodeValue = pr.toLocaleString("ko-KR");
+    const A = ["basic", "value", "full"], VF = ["value", "full"];
+    const PK = { basic: { nm: "기본 패키지", was: 1948100, pr: 990000 }, value: { nm: "실속 패키지", was: 3126100, pr: 1320000 }, full: { nm: "풀 패키지", was: 4556100, pr: 2530000 } };
+    const PK_ITEMS = [
+      { g: "🚀 솔루션", one: true, items: [
+        { id: "std", nm: "클라우드버전", ds: "Standard 요금제", was: 0, pr: 0, in: A, short: "클라우드버전 Standard" },
+        { id: "pro", nm: "클라우드버전", ds: "Pro 요금제 1년", was: 396000, pr: 330000, in: [], short: "클라우드버전 Pro" },
+        { id: "hyb", nm: "클라우드버전", ds: "Hybrid 요금제 1년", was: 660000, pr: 660000, in: [], short: "클라우드버전 Hybrid" } ] },
+      { g: "🛒 쇼핑몰 구축", warn: "쇼핑몰 스킨(반응형 또는 PC+Mobile)을 선택해주세요.", items: [
+        { id: "res", nm: "반응형 쇼핑몰 스킨", ds: "브랜드를 위한 반응형 온라인 스토어 템플릿", was: 990000, pr: 660000, in: A, skin: "res" },
+        { id: "pc", nm: "PC 쇼핑몰 스킨", ds: "브랜드를 위한 PC 전용 온라인 스토어 템플릿", was: 660000, pr: 440000, in: A, skin: "pcmo" },
+        { id: "mo", nm: "MOBILE 쇼핑몰 스킨", ds: "브랜드를 위한 모바일 전용 온라인 스토어 템플릿", was: 330000, pr: 220000, in: A, skin: "pcmo" },
+        { id: "care", nm: "유지보수", ds: "쇼핑몰 구축 후 전문가의 꼼꼼한 유지 및 보수 관리(3개월)", was: 330000, pr: 220000, in: A },
+        { id: "app", nm: "쇼핑앱", ds: "앱 구축부터 배포까지 원스톱 제작 서비스", was: 990000, pr: 990000, in: ["full"] },
+        { id: "appd", nm: "앱스토어 디자인", ds: "스토어에 노출되는 쇼핑앱 소개 콘텐츠 템플릿", was: 330000, pr: 330000, in: ["full"] } ] },
+      { g: "💳 결제/PG", items: [
+        { id: "pg", nm: "국내 통합결제", ds: "PG 및 간편결제 통합 신청 (가입비/연동비 각 22만 원)", was: 440000, pr: 0, in: A },
+        { id: "pgw", nm: "해외 통합결제 (스마트윙 전용)", ds: "전 세계 결제가 가능한 해외결제 통합 신청", was: 440000, pr: 0, in: [] } ] },
+      { g: "👩‍ 1:1 맞춤교육", items: [
+        { id: "edu1", nm: "관리자 교육", ds: "초보 사장님을 위한 쇼핑몰 관리자 교육", was: 0, pr: 0, in: A },
+        { id: "edu2", nm: "마케팅 컨설팅", ds: "마케팅 플랫폼 세팅 안내 및 방향 제안", was: 0, pr: 0, in: A },
+        { id: "edu3", nm: "디자인 교육", ds: "쇼핑몰 디자인 편집 및 유지관리 방법 교육", was: 330000, pr: 220000, in: VF } ] },
+      { g: "⚙️ 1:1 맞춤세팅", items: [
+        { id: "set1", nm: "관리자 세팅", ds: "전담 매니저와 함께하는 셋업 서비스", was: 330000, pr: 220000, in: VF },
+        { id: "set2", nm: "마케팅 세팅", ds: "네이버 검색최적화(SEO) 및 광고 스크립트 설치", was: 220000, pr: 110000, in: VF } ] },
+      { g: "👍 운영 서비스", items: [
+        { id: "dom", nm: "도메인", ds: "세상에 단 하나 뿐인 나만의 도메인 주소 (1년)", was: 22000, pr: 22000, in: A },
+        { id: "doma", nm: "도메인 등록 대행", ds: "대행 서비스로 적용 완료까지 일사천리", was: 22000, pr: 0, in: A },
+        { id: "mail", nm: "대량메일", ds: "이메일 대량 발송 서비스 1천 건 제공", was: 1100, pr: 0, in: A },
+        { id: "ssl", nm: "보안서버", ds: "법정 의무 설치 필수! 쇼핑몰 정보 보안을 위한 SSL (1년)", was: 143000, pr: 143000, in: A },
+        { id: "msg", nm: "메시지", ds: "고객 SMS 및 카카오 알림톡 발송 서비스 (10만포인트)", was: 100000, pr: 100000, in: VF },
+        { id: "bank", nm: "자동입금확인", ds: "무통장 결제 시 입금 정보와 주문서 자동 매치 시스템", was: 198000, pr: 110000, in: VF } ] }
+    ];
+    const n = v => v.toLocaleString("ko-KR"), $ = id => document.getElementById(id);
+    const ALL = PK_ITEMS.flatMap(g => g.items);
+    const li = (it, cls, prc) => '<li data-key="' + it.id + '" class="' + cls + '"><a class="icon" role="button" tabindex="0" aria-label="' + it.nm + " " + it.ds + ' 선택"></a><div class="info"><div class="subject"><p class="name">' + it.nm + '</p><p class="sub">' + it.ds + "</p></div>" + prc + "</div></li>";
+    const box = (g, body, warn, tail) => '<dl class="box"><dt>' + g + (tail || "") + "</dt><dd>" + (warn ? '<div class="icon_inform warning"><p>' + warn + "</p></div>" : "") + '<ul class="package_list">' + body + "</ul></dd></dl>";
+    /* 가격 (기존 그대로) */
+    const ckPrc = it => !it.was ? '<p class="prc">무료</p>' : !it.pr ? '<p class="prc"><del>' + n(it.was) + "</del> 무료</p>" : '<p class="prc won">' + (it.pr < it.was ? "<del>" + n(it.was) + "</del> " : "") + n(it.pr) + "</p>";
+    const inPrc = it => !it.was ? '<p class="prc">포함</p>' : !it.pr ? '<p class="prc"><del>' + n(it.was) + "</del> 포함</p>" : it.pr === it.was ? '<p class="prc"><span class="gr">' + n(it.was) + "</span> 포함</p>" : '<p class="prc"><span class="pw"><span><del>' + n(it.was) + '</del><span class="gr">' + n(it.pr) + '</span></span><span class="in">포함</span></span></p>';
+    const offPrc = it => !it.was ? '<p class="prc">무료</p>' : !it.pr ? '<p class="prc"><del>' + n(it.was) + "</del> 무료</p>" : '<p class="prc">' + n(it.was) + "</p>";
+    const sum = (id, items, was, pr) => {
+      $(id + "Items").innerHTML = items.map(([nm, v]) => '<dl><dt data-tooltip="' + nm + '"><span>' + nm + "</span></dt><dd><p><strong>" + v + "</strong></p></dd></dl>").join("");
+      $(id + "Sub").textContent = n(was); $(id + "Off").textContent = "-" + n(was - pr);
+      $(id + "Per").textContent = "(" + (was ? Math.round((was - pr) / was * 100) : 0) + "%)"; $(id + "Total").textContent = n(pr);
     };
-    ins.forEach(i => i.addEventListener("change", calc)); calc();
+    /* 맞춤 패키지 */
+    const ck = new Set();
+    const ckDraw = () => {
+      $("ckBody").innerHTML = PK_ITEMS.map(g => box(g.g, g.items.map(it => {
+        const on = ck.has(it.id), off = g.one && !on && g.items.some(x => ck.has(x.id));
+        return li(it, on ? "selected" : off ? "disabled" : "", ckPrc(it));
+      }).join(""))).join("");
+      const on = ALL.filter(it => ck.has(it.id));
+      sum("ck", on.map(it => [it.short || it.nm, it.pr ? n(it.pr) : "무료"]), on.reduce((a, it) => a + it.was, 0), on.reduce((a, it) => a + it.pr, 0));
+    };
+    const pick = (body, fn) => {
+      const go = e => { const l = e.target.closest(".package_list > li"); if (!l || !l.dataset.key || l.classList.contains("disabled")) return; if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return; e.preventDefault(); fn(l.dataset.key); const a = body.querySelector('[data-key="' + l.dataset.key + '"] .icon'); if (a && e.type === "keydown") a.focus(); };
+      body.addEventListener("click", go); body.addEventListener("keydown", go);
+    };
+    pick($("ckBody"), k => { ck.has(k) ? ck.delete(k) : ck.add(k); ckDraw(); });
+    ckDraw();
+    /* 상세 */
+    /* patch-829: 스킨 목록 [개발 전달] 이름 · 썸네일 = 기존 스킨 선택 모달 목록 그대로 (반응형은 기존 화면 이름 · PC · MOBILE 은 예시) */
+    const SK_NM = ["계절식탁", "치오트", "하울", "라이즈", "바디머스크"], SKINS = { res: SK_NM, pc: SK_NM, mo: SK_NM };   /* 목록 안은 이름만 (유형은 위 줄에 있음 · 기존 모달의 [반응형] 앞말 뺌) */
+    const picks = { res: "", pc: "", mo: "" }; let open = "";
+    const skinOf = () => picks.res ? "res" : picks.pc && picks.mo ? "pcmo" : "";
+    const skPanel = it => '<li class="sk-panel"><div class="sk-list" role="radiogroup" aria-label="' + it.nm + ' 선택">' + SKINS[it.id].map(x => '<label class="w-radio sk-row"><input type="radio" name="sk-' + it.id + '" value="' + x + '"' + (picks[it.id] === x ? " checked" : "") + '><i class="sk-th" aria-hidden="true"></i><span><b title="' + x + '">' + x + "</b></span></label>").join("") + "</div></li>";
+    let cur = "basic", skin = "", later = false;   /* patch-829: later = 쇼핑몰 스킨 나중에 선택 (체크 시 스킨 고르지 않아도 장바구니 · 스킨 칸 비활성) */
+    const laterCk = () => '<label class="w-check"><input type="checkbox" id="pdLater"' + (later ? " checked" : "") + "><span><b>나중에 선택</b></span></label>";
+    const pdDraw = () => {
+      $("pdBody").innerHTML = PK_ITEMS.map(g => box(g.g, g.items.filter(it => !(g.one && !it.in.length)).map(it => {
+        if (it.skin) { const p = picks[it.id]; return li(p ? { ...it, ds: "선택한 스킨 · " + p } : it, later ? "disabled" : p ? "selected" : skin ? "" : "required", inPrc(it)) + (open === it.id && !later ? skPanel(it) : ""); }
+        return it.in.includes(cur) ? li(it, "selected disabled", inPrc(it)) : li(it, "disabled", offPrc(it));
+      }).join(""), g.warn && !skin && !later ? g.warn : "", g.warn ? laterCk() : "")).join("");
+      const p = PK[cur]; sum("pd", [[p.nm, n(p.pr)]], p.was, p.pr);
+    };
+    $("pdBody").addEventListener("change", e => { if (e.target.id !== "pdLater") return; later = e.target.checked; if (later) { picks.res = picks.pc = picks.mo = ""; open = ""; skin = ""; } pdDraw(); $("pdLater").focus(); });
+    $("pdBody").addEventListener("change", e => { const t = e.target; if (!t.name || !t.name.startsWith("sk-")) return; const id = t.name.slice(3); picks[id] = t.value; skin = skinOf(); pdDraw(); });   /* 다른 스킨 고르면 목록은 열린 채 라디오만 바뀜 */
+    const pickSkin = id => { picks[id] = SKINS[id][0]; if (id === "res") picks.pc = picks.mo = ""; else picks.res = ""; skin = skinOf(); };   /* + 누르면 바로 선택(파란 줄) + 첫 번째 스킨 기본 선택 · 반응형 ↔ PC+MOBILE 은 둘 중 하나 */
+    pick($("pdBody"), k => { const it = ALL.find(x => x.id === k); if (it && it.skin) { if (picks[k]) { picks[k] = ""; skin = skinOf(); open = open === k ? "" : open; } else { pickSkin(k); open = k; } pdDraw(); } });   /* 스킨 줄 누르면 선택 + 아래 목록 펼침 · 선택된 줄을 다시 누르면 선택 해제 + 닫힘 */
+    window.pdRender = k => { cur = k; $("pdSw").querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.go === k); if (b.dataset.go === k) $("pdTitle").textContent = b.textContent.replace(/\s+/g, " ").trim(); }); pdDraw(); };   /* patch-829: 제목 = 선택 패키지 이름 */
+    $("pdSw").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.go === "start") { location.hash = "start"; return; }
+      history.replaceState(null, "", "#" + b.dataset.go); window.pdRender(b.dataset.go);
+    });
+    /* 장바구니 (시안: 글자만 잠깐 바뀜 · 상세는 스킨을 안 고르면 안내 줄로 이동) */
+    document.querySelectorAll(".pk-cart").forEach(b => b.addEventListener("click", () => {
+      if (b.closest("#pk-detail") && !skin && !later) { const w = document.querySelector("#pdBody .icon_inform"); if (w) w.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      b.textContent = "장바구니에 담았습니다"; clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = "장바구니"; }, 1600);
+    }));
+    window.pkShow && window.pkShow();
   })();
   /* @endregion pk-calc */
+
+  /* @region pk-detail (patch-807): 상세 = 위 pk-calc 안에서 같이 그림 */
+  /* @endregion pk-detail */
+
+  /* patch-808: comparison.html 표 스크립트 복사 */
+  /* @region pk-spec-scroll (patch-450): 상세 비교표 모바일(≤767) 스크롤 활성화 — 핵심 차이 모바일과 같은 방식 (화면 가운데에 가장 가까운 항목 · 표가 화면 밖이면 모두 끔 · 동작 줄이기 시 없음) */
+  (() => {
+    const rows = [...document.querySelectorAll("#pk-spec .cpt tbody tr:not(.g)")];
+    if (!rows.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const mo = matchMedia("(max-width: 767px)"), box = rows[0].closest(".cpt");
+    let i = -1, raf = 0;
+    const set = n => { if (n === i) return; rows.forEach((r, k) => r.classList.toggle("on", k === n)); i = n; };
+    const pick = () => {
+      raf = 0; if (!mo.matches) { set(-1); return; }
+      const mid = innerHeight / 2, b = box.getBoundingClientRect();
+      if (b.bottom < innerHeight * .25 || b.top > innerHeight * .75) { set(-1); return; }
+      let best = 0, d = Infinity;
+      rows.forEach((r, k) => { const q = r.getBoundingClientRect(), dd = Math.abs((q.top + q.bottom) / 2 - mid); if (dd < d) { d = dd; best = k; } });
+      set(best);
+    };
+    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(pick); }, { passive: true });
+    mo.addEventListener("change", pick);
+    pick();
+  })();
+  /* @endregion pk-spec-scroll */
+
+  /* @region pk-spec-stuck (patch-416): 모바일 표 머리줄이 화면 위에 붙으면 .is-stuck (모서리 아래로 · 그림자) — 기존 홈페이지 동일 */
+  (() => { const h = document.querySelector(".cpt thead"); if (!h) return; const mq = matchMedia("(max-width: 767px)");
+    const f = () => { const top = parseFloat(getComputedStyle(h).top) || 0, r = h.getBoundingClientRect(), t = h.closest("table").getBoundingClientRect(); h.classList.toggle("is-stuck", mq.matches && r.top <= top + 1 && t.top < r.top - 1); };
+    addEventListener("scroll", f, { passive: true }); addEventListener("resize", f); f(); })();
+  /* @endregion pk-spec-stuck */
 </script>
 <script src="assets/common/wisa.js?v=700"></script>
 </body>
